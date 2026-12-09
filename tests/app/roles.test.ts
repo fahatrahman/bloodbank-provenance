@@ -2,7 +2,7 @@
 // tests/app/roles.test.ts
 // Sign-in and role routing: each role reaches only its own API routes;
 // anonymous requests get 401. (The database refuses other roles' packages
-// as well: tests/database/test_role_accounts.sql.)
+// as well: tests/database/test_staff_role_permissions.sql.)
 import { before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { BASE, Client } from './client.ts';

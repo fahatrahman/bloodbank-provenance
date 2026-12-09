@@ -106,7 +106,7 @@ to the lab officer's action that caused it.
 | `BB_LAB` | none (proxy only) | `PKG_LAB` | lab requests |
 | `BB_ADMIN` | none (proxy only) | `PKG_ADMIN`, `PKG_DESK`, `PKG_LAB`, `PKG_PROVENANCE` | admin requests |
 
-1. **Oracle** refuses a package that is not the account's own (PLS-00201), and any direct INSERT / UPDATE / DELETE (ORA-41900). Proven by `tests/database/test_role_accounts.sql` (32 checks, run by `scripts/test_role_accounts.ps1`).
+1. **Oracle** refuses a package that is not the account's own (PLS-00201), and any direct INSERT / UPDATE / DELETE (ORA-41900). Proven by `tests/database/test_staff_role_permissions.sql` (32 checks, run by `scripts/test_staff_role_permissions.ps1`).
 2. **PKG_BANK** then checks the staff member's role and `STATUS_RULES` again.
 
 ## 5. Screens

@@ -1,12 +1,12 @@
 /* ======================================================================
    Blood Bank Provenance System - CSE464 Term Project
-   File    : tests/database/test_cascades.sql
+   File    : tests/database/test_cascade_followups.sql
    Purpose : Fires every automatic follow-up (cascade) on the sample data
              and checks the result AND the provenance it leaves (each
              automatic change points to the action that caused it).
              Everything is rolled back: the data is unchanged afterwards.
    Run as  : BLOODBANK, after install.sql
-               sqlplus bloodbank@localhost:1521/freepdb1 @tests/database/test_cascades.sql
+               sqlplus bloodbank@localhost:1521/freepdb1 @tests/database/test_cascade_followups.sql
    Output  : one PASS / FAIL line per check, then a total.
    ====================================================================== */
 

@@ -1,9 +1,9 @@
 /* ======================================================================
    Blood Bank Provenance System - CSE464 Term Project
-   File    : database/setup/00_create_users.sql
+   File    : database/setup/00_create_database_accounts.sql
    Purpose : One-time setup. Creates the database accounts the project uses.
    Run as  : SYSDBA or SYSTEM (run ONCE, before install.sql)
-               sqlplus / as sysdba @database/setup/00_create_users.sql
+               sqlplus / as sysdba @database/setup/00_create_database_accounts.sql
    Creates :
      - BLOODBANK : schema owner (every table, trigger and package lives here)
      - BB_APP    : account used by the web app. It gets EXECUTE on the
@@ -12,7 +12,7 @@
                    audited procedures. It signs staff in; for every action
                    it then opens a session AS the staff member's role account:
      - BB_DESK, BB_LAB, BB_ADMIN : one account per role, no password,
-                   reachable only through BB_APP (01_role_accounts.sql)
+                   reachable only through BB_APP (01_create_staff_role_accounts.sql)
    Notes   : Passwords are typed at the prompt (hidden), never stored here.
              Re-running is safe: existing users just get the new password.
    ====================================================================== */
@@ -69,14 +69,14 @@ GRANT CREATE SESSION, CREATE TABLE, CREATE VIEW, CREATE SEQUENCE,
 GRANT CREATE ROLE TO bloodbank;
 
 -- 5. The web app account may only log in. Everything else is granted
---    by BLOODBANK in security/12_roles_grants.sql.
+--    by BLOODBANK in security/12_views_roles_permissions.sql.
 GRANT CREATE SESSION TO bb_app;
 
 UNDEFINE bb_pwd
 UNDEFINE app_pwd
 
 -- 6. One account per role (no password; BB_APP connects through them).
-@@01_role_accounts.sql
+@@01_create_staff_role_accounts.sql
 
 PROMPT
 PROMPT Users ready. Next: connect as BLOODBANK and run database/install.sql

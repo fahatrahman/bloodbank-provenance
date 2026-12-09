@@ -1,6 +1,6 @@
 /* ======================================================================
    Blood Bank Provenance System - CSE464 Term Project
-   File    : database/migrations/2026-12-09_crossmatch_done.sql
+   File    : database/migrations/auto_crossmatch_done.sql
    Purpose : A request now becomes CROSSMATCH_DONE by itself when the last
              bag it needs passes the crossmatch (before, it stayed at
              CROSSMATCHING until the blood was issued). For a database that
@@ -24,7 +24,7 @@ COMMIT;
 
 PROMPT --- 2: PKG_BANK
 WHENEVER SQLERROR CONTINUE
-@@../packages/08_pkg_bank.sql
+@@../packages/08_blood_bank_actions.sql
 EXEC DBMS_UTILITY.compile_schema(USER, FALSE)
 WHENEVER SQLERROR EXIT FAILURE ROLLBACK
 

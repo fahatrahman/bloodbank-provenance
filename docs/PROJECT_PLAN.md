@@ -66,16 +66,16 @@ the lab officer's action that caused it.
 
 | Object | Count | Where |
 |---|---|---|
-| Tables | 18 (12 business + 6 provenance) | `database/schema/01_business_tables.sql`, `02_provenance_tables.sql` |
-| Triggers | 23 | `database/triggers/05_audit.sql` (generated), `06_provenance.sql`, `07_cascade.sql` |
-| Packages | 3: PKG_PROVENANCE, PKG_CASCADE, PKG_BANK | `database/packages/04_pkg_provenance.sql`, `triggers/07_cascade.sql`, `packages/08_pkg_bank.sql` |
-| Views | 5: V_BAG_FATE, V_STATUS_TRAIL, V_TEST_CHANGES, V_AUDIT_TRAIL, V_OPEN_ALERTS | `database/security/12_roles_grants.sql` |
+| Tables | 18 (12 business + 6 provenance) | `database/schema/01_blood_bank_tables.sql`, `02_provenance_history_tables.sql` |
+| Triggers | 23 | `database/triggers/05_audit_log_triggers.sql` (generated), `06_status_test_lock_triggers.sql`, `07_cascade_followup_triggers.sql` |
+| Packages | 3: PKG_PROVENANCE, PKG_CASCADE, PKG_BANK | `database/packages/04_provenance_recorder.sql`, `triggers/07_cascade_followup_triggers.sql`, `packages/08_blood_bank_actions.sql` |
+| Views | 5: V_BAG_FATE, V_STATUS_TRAIL, V_TEST_CHANGES, V_AUDIT_TRAIL, V_OPEN_ALERTS | `database/security/12_views_roles_permissions.sql` |
 | Roles | 3: ROLE_FRONT_DESK -> BB_DESK, ROLE_LAB -> BB_LAB, ROLE_ADMIN -> BB_ADMIN (no passwords; reached through BB_APP) | same file |
-| Scheduled job | 1: JOB_EXPIRE_BAGS (hourly) | `database/jobs/11_jobs.sql` |
+| Scheduled job | 1: JOB_EXPIRE_BAGS (hourly) | `database/jobs/11_expire_bags_job.sql` |
 | Provenance queries | 14 (why: Q1-Q4 + Q14, where: Q5-Q8, how: Q9-Q13) | `queries/provenance_queries.sql` |
 | Demo scenarios | 5 (each rolls back) | `queries/demo_scenarios.sql` |
-| Cascade tests | 27 checks | `tests/database/test_cascades.sql` |
-| Role account tests | 32 checks (4 accounts x 8) | `tests/database/test_role_accounts.sql` |
+| Cascade tests | 27 checks | `tests/database/test_cascade_followups.sql` |
+| Role account tests | 32 checks (4 accounts x 8) | `tests/database/test_staff_role_permissions.sql` |
 | API tests | 31 (sign-in, roles, input checks, refusals, provenance, full journey) | `tests/app/*.test.ts` |
 
 State diagrams: `docs/diagrams/state_diagrams.md` (generated from STATUS_RULES); cascades: `docs/diagrams/cascade_flows.md`; ER diagram: `docs/diagrams/er_diagram.md` (generated).
@@ -86,23 +86,23 @@ State diagrams: `docs/diagrams/state_diagrams.md` (generated from STATUS_RULES);
 
 ```
 database/
-  setup/00_create_users.sql        once, as SYSTEM: users BLOODBANK and BB_APP (+ 01_role_accounts.sql: BB_DESK, BB_LAB, BB_ADMIN)
+  setup/00_create_database_accounts.sql        once, as SYSTEM: users BLOODBANK and BB_APP (+ 01_create_staff_role_accounts.sql: BB_DESK, BB_LAB, BB_ADMIN)
   install.sql / uninstall.sql      build / remove everything (install.log)
-  schema/01_business_tables.sql    12 tables (incl. CHARGE_RATES, PAYMENTS)
-  schema/02_provenance_tables.sql  5 provenance tables
-  seed/03_reference_data.sql       state rules, staff, fridges
-  packages/04_pkg_provenance.sql   who/why, audit writer, hash chain, time travel
-  triggers/05_audit.sql            generates the 10 audit triggers
-  triggers/06_provenance.sql       state, test-result and lock triggers
-  triggers/07_cascade.sql          PKG_CASCADE + the 5 cascade triggers
-  packages/08_pkg_bank.sql         every staff action
-  jobs/11_jobs.sql                 hourly expiry job
-  security/12_roles_grants.sql     views, roles, grants
+  schema/01_blood_bank_tables.sql    12 tables (incl. CHARGE_RATES, PAYMENTS)
+  schema/02_provenance_history_tables.sql  5 provenance tables
+  seed/03_status_rules_staff_fridges.sql       state rules, staff, fridges
+  packages/04_provenance_recorder.sql   who/why, audit writer, hash chain, time travel
+  triggers/05_audit_log_triggers.sql            generates the 10 audit triggers
+  triggers/06_status_test_lock_triggers.sql       state, test-result and lock triggers
+  triggers/07_cascade_followup_triggers.sql          PKG_CASCADE + the 5 cascade triggers
+  packages/08_blood_bank_actions.sql         every staff action
+  jobs/11_expire_bags_job.sql                 hourly expiry job
+  security/12_views_roles_permissions.sql     views, roles, grants
   seed/13_sample_data.sql          the demo stories, entered through PKG_BANK
   seed/14_more_sample_data.sql     5+ records for every page, 6 donors of every group in stock
 queries/provenance_queries.sql     14 queries with sample outputs
 queries/demo_scenarios.sql         viva demos S1-S5
-tests/database/                    verify_install.sql, test_cascades.sql, test_role_accounts.sql
+tests/database/                    verify_install.sql, test_cascade_followups.sql, test_staff_role_permissions.sql
 tests/app/                         roles.test.ts, api.test.ts (33 API tests, node:test)
 backend/src/routes/                auth, common (lists and journeys), desk, lab, admin
 frontend/src/features/             donors, patients, requests, tests, bags, alerts, admin
@@ -169,7 +169,7 @@ If we do host it later:
 **Development:** the local Oracle (FREEPDB1) during stages 1–2; the same scripts are then run on the cloud database.
 
 **Differences on Autonomous Database to handle in the scripts:**
-- There is no SYSTEM or SYSDBA; the admin user is `ADMIN`, so `00_create_users.sql` needs a cloud variant (no `ALTER SESSION SET CONTAINER`).
+- There is no SYSTEM or SYSDBA; the admin user is `ADMIN`, so `00_create_database_accounts.sql` needs a cloud variant (no `ALTER SESSION SET CONTAINER`).
 - Connections use TLS; node-oracledb thin mode supports this with the connection string from the cloud console.
 - Allow the backend's address in the database's access list (or allow all with TLS + strong passwords for the demo).
 

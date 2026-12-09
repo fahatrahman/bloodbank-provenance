@@ -10,7 +10,7 @@
 #      They never leave the server and are never in Git.
 #   4. Oracle Database 23ai/26ai Free in a Docker container (data in a Docker
 #      volume, so it survives restarts and redeploys)
-#   5. The project's own scripts: 00_create_users.sql (once), install.sql
+#   5. The project's own scripts: 00_create_database_accounts.sql (once), install.sql
 #      (first time, or with --reset-db)
 #   6. Build the website + API, run it as a service (starts on boot)
 #   7. Caddy: https://<domain> -> the app on 127.0.0.1:4500
@@ -99,10 +99,10 @@ sql() { sudo docker exec -i -w /repo/database "$ORA" sqlplus -S -L /nolog; }
 # ------------------------------------------------------------------ 5. database
 has_user=$(printf 'CONNECT system/%s@//localhost:1521/FREEPDB1\nSET HEADING OFF FEEDBACK OFF PAGESIZE 0\nSELECT COUNT(*) FROM dba_users WHERE username = '"'"'BLOODBANK'"'"';\nEXIT\n' "$ORACLE_PWD" | sql | tr -dc '0-9')
 if [ "$has_user" != "1" ]; then
-    say "Creating the database accounts (00_create_users.sql)"
+    say "Creating the database accounts (00_create_database_accounts.sql)"
     # the script asks for two passwords with ACCEPT ... HIDE (keyboard only):
     # run a copy without those two lines and DEFINE the answers instead
-    sed '/^ACCEPT /d' "$APP/database/setup/00_create_users.sql" > "$APP/database/setup/.00_auto.sql"
+    sed '/^ACCEPT /d' "$APP/database/setup/00_create_database_accounts.sql" > "$APP/database/setup/.00_auto.sql"
     printf 'CONNECT system/%s@//localhost:1521/FREEPDB1\nDEFINE bb_pwd = "%s"\nDEFINE app_pwd = "%s"\n@setup/.00_auto.sql\nEXIT\n' \
         "$ORACLE_PWD" "$BLOODBANK_PASSWORD" "$BB_APP_PASSWORD" | sql
     rm -f "$APP/database/setup/.00_auto.sql"

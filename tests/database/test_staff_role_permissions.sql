@@ -1,9 +1,9 @@
 /* ======================================================================
    Blood Bank Provenance System - CSE464 Term Project
-   File    : tests/database/test_role_accounts.sql
+   File    : tests/database/test_staff_role_permissions.sql
    Purpose : Proves that ORACLE (not only the web app) keeps each kind of
              staff to its own actions. Run once per account, connected
-             through BB_APP as a proxy (scripts/test_role_accounts.ps1):
+             through BB_APP as a proxy (scripts/test_staff_role_permissions.ps1):
                bb_app[bb_desk], bb_app[bb_lab], bb_app[bb_admin], bb_app
              Each account tries every package, a direct INSERT and a read.
              "allowed"  = the call reached PKG_BANK (a business error such

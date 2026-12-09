@@ -1,6 +1,6 @@
 /* ======================================================================
    Blood Bank Provenance System - CSE464 Term Project
-   File    : database/migrations/2026-12-09_give_bag.sql
+   File    : database/migrations/issue_bags_one_at_a_time.sql
    Purpose : Each bag of a request is issued on its own (PKG_BANK.GIVE_BAG):
              a request is completed only when every bag asked for was given,
              and a request with a bag already given can no longer be
@@ -8,10 +8,10 @@
    Run as  : BLOODBANK, from database\migrations (scripts\migrate_give_bag.ps1)
    ====================================================================== */
 SET DEFINE OFF SERVEROUTPUT ON
-@@../triggers/07_cascade.sql
-@@../packages/08_pkg_bank.sql
-@@../packages/09_role_packages.sql
-@@../security/12_roles_grants.sql
+@@../triggers/07_cascade_followup_triggers.sql
+@@../packages/08_blood_bank_actions.sql
+@@../packages/09_staff_role_actions.sql
+@@../security/12_views_roles_permissions.sql
 EXEC DBMS_UTILITY.compile_schema(USER, FALSE)
 SELECT object_type, object_name FROM user_objects WHERE status = 'INVALID';
 EXIT

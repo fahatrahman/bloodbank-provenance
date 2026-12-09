@@ -10,8 +10,8 @@ A provenance-enabled relational database on Oracle Database 23ai Free (26ai). It
 
 1. **One time, as SYSTEM:** create the users.
 
-   sqlplus system@localhost:1521/freepdb1 @database/setup/00_create_users.sql   (also creates BB_DESK, BB_LAB, BB_ADMIN)
-   sqlplus system@localhost:1521/freepdb1 @database/setup/00_create_users.sql
+   sqlplus system@localhost:1521/freepdb1 @database/setup/00_create_database_accounts.sql   (also creates BB_DESK, BB_LAB, BB_ADMIN)
+   sqlplus system@localhost:1521/freepdb1 @database/setup/00_create_database_accounts.sql
    ```
 
 2. **Build the whole database** from inside the `database` folder:
@@ -31,8 +31,8 @@ A provenance-enabled relational database on Oracle Database 23ai Free (26ai). It
    - `.\scripts\check_in_donors.ps1`: on a day after the build, the front desk checks in 6 donors, so the lab has donors to collect
    - `.\scripts\run_queries.ps1`: run the queries, paste their outputs into the `.sql` file, rebuild `deliverables/`
    - `sqlplus ... @queries/demo_scenarios.sql`: viva demos S1-S5 (each rolls back, so they can be repeated)
-   - `sqlplus ... @tests/database/test_cascades.sql`: 27 PASS/FAIL checks of the automatic follow-ups (rolled back); `@tests/database/test_billing.sql`: 5 checks of payment, stock refusal and refunds (rolled back); `@tests/database/test_give_bag.sql`: 7 checks that each bag is issued on its own (rolled back)
-   - `.\scripts\test_role_accounts.ps1`: 32 checks that Oracle keeps each role account (BB_DESK, BB_LAB, BB_ADMIN, BB_APP) to its own package
+   - `sqlplus ... @tests/database/test_cascade_followups.sql`: 27 PASS/FAIL checks of the automatic follow-ups (rolled back); `@tests/database/test_billing.sql`: 5 checks of payment, stock refusal and refunds (rolled back); `@tests/database/test_issue_bags_one_at_a_time.sql`: 7 checks that each bag is issued on its own (rolled back)
+   - `.\scripts\test_staff_role_permissions.ps1`: 32 checks that Oracle keeps each role account (BB_DESK, BB_LAB, BB_ADMIN, BB_APP) to its own package
    - `.\scripts\test_app.ps1` (or `npm test` in `backend`): 33 API tests against the running app: sign-in, role routing, input checks, database refusals, provenance on the pages, and one full donor-to-patient journey with a corrected crossmatch
    - `sqlplus ... @scripts/generate_diagrams.sql`: regenerate the ER and state diagrams in `docs/diagrams/`
 

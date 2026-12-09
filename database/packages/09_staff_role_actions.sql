@@ -1,6 +1,6 @@
 /* ======================================================================
    Blood Bank Provenance System - CSE464 Term Project
-   File    : database/packages/09_role_packages.sql
+   File    : database/packages/09_staff_role_actions.sql
    Purpose : The doors into PKG_BANK, one per kind of staff. Each role
              account may run ONLY its own package (security/12), so Oracle
              itself refuses a front-desk session that tries a lab action

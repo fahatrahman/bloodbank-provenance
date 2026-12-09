@@ -6,7 +6,7 @@ The faculty asks for ONE commented setup script. We develop in small files
 (database/...) and this joins them, in exactly the order install.sql runs
 them, into:
 
-  deliverables/BloodBank_00_Create_Users.sql  run once as SYSDBA/SYSTEM
+  deliverables/BloodBank_Create_Accounts.sql  run once as SYSDBA/SYSTEM
   deliverables/BloodBank_Setup.sql            schema + triggers + procedures + sample data
   deliverables/BloodBank_Provenance_Queries.sql  queries with sample outputs
 """
@@ -31,7 +31,7 @@ header = f"""/* ================================================================
    loads reference data, creates the provenance engine, every trigger and
    procedure, loads the sample data, and finally verifies the result.
 
-   1. Once, as an administrator:  sqlplus / as sysdba @BloodBank_00_Create_Users.sql
+   1. Once, as an administrator:  sqlplus / as sysdba @BloodBank_Create_Accounts.sql
    2. Then, as the schema owner:  sqlplus bloodbank@localhost:1521/freepdb1 @BloodBank_Setup.sql
 
    Contents (in run order):
@@ -56,12 +56,12 @@ for rel in parts:
                 f"-- #####################################################################\n\n{text.strip()}\n")
 
 (OUT / "BloodBank_Setup.sql").write_text(header + "".join(body) + "\nEXIT\n", encoding="utf-8")
-# the users script runs 01_role_accounts.sql: put it inline, so it is one file
-users = (DB / "setup" / "00_create_users.sql").read_text(encoding="utf-8")
-roles = (DB / "setup" / "01_role_accounts.sql").read_text(encoding="utf-8").strip()
+# the users script runs 01_create_staff_role_accounts.sql: put it inline, so it is one file
+users = (DB / "setup" / "00_create_database_accounts.sql").read_text(encoding="utf-8")
+roles = (DB / "setup" / "01_create_staff_role_accounts.sql").read_text(encoding="utf-8").strip()
 roles = re.sub(r"^PROMPT Role accounts ready.*$", "", roles, flags=re.M)
-users = users.replace("@@01_role_accounts.sql", roles)
-(OUT / "BloodBank_00_Create_Users.sql").write_text(users, encoding="utf-8")
+users = users.replace("@@01_create_staff_role_accounts.sql", roles)
+(OUT / "BloodBank_Create_Accounts.sql").write_text(users, encoding="utf-8")
 shutil.copyfile(ROOT / "queries" / "provenance_queries.sql", OUT / "BloodBank_Provenance_Queries.sql")
 
 for f in sorted(OUT.glob("*.sql")):

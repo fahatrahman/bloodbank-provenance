@@ -1,6 +1,6 @@
 /* ======================================================================
    Blood Bank Provenance System - CSE464 Term Project
-   File    : database/security/12_roles_grants.sql
+   File    : database/security/12_views_roles_permissions.sql
    Purpose : Views the screens read, and role-based security. Nobody
              except the schema owner may INSERT, UPDATE or DELETE a table:
              every change goes through PKG_BANK.
@@ -119,7 +119,7 @@ BEGIN
     run('GRANT EXECUTE ON pkg_provenance TO role_admin');
 
     -- One database account per role (created by an administrator in
-    -- database/setup/01_role_accounts.sql; the web app reaches them through
+    -- database/setup/01_create_staff_role_accounts.sql; the web app reaches them through
     -- BB_APP as a proxy). Skipped with a note if they do not exist yet.
     FOR a IN (SELECT 'BB_DESK' AS usr, 'ROLE_FRONT_DESK' AS role FROM dual UNION ALL
               SELECT 'BB_LAB', 'ROLE_LAB' FROM dual UNION ALL
@@ -128,7 +128,7 @@ BEGIN
             run('GRANT ' || a.role || ' TO ' || a.usr);
         EXCEPTION WHEN OTHERS THEN
             IF SQLCODE <> -1917 THEN RAISE; END IF;   -- user does not exist
-            DBMS_OUTPUT.PUT_LINE('Note: ' || a.usr || ' does not exist yet: run database/setup/01_role_accounts.sql as SYSDBA');
+            DBMS_OUTPUT.PUT_LINE('Note: ' || a.usr || ' does not exist yet: run database/setup/01_create_staff_role_accounts.sql as SYSDBA');
         END;
     END LOOP;
 

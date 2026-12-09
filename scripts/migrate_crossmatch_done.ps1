@@ -18,7 +18,7 @@ Get-Content (Join-Path $root '.env') | Where-Object { $_ -match '^\w+=' } | ForE
 $connect = "bloodbank/$($cfg['BLOODBANK_PASSWORD'])@$($cfg['DB_CONNECT_STRING'])"
 Push-Location (Join-Path $root 'database\migrations')
 try {
-    sqlplus -S -L $connect '@2026-12-09_crossmatch_done.sql'
+    sqlplus -S -L $connect '@auto_crossmatch_done.sql'
     if ($LASTEXITCODE -ne 0) { throw "migration failed (exit code $LASTEXITCODE)" }
 }
 finally { Pop-Location }

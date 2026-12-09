@@ -7,7 +7,7 @@
    Run as  : BLOODBANK, from inside the database folder:
                cd database
                sqlplus bloodbank@localhost:1521/freepdb1 @install.sql
-   Before  : database/setup/00_create_users.sql (once, as SYSDBA/SYSTEM)
+   Before  : database/setup/00_create_database_accounts.sql (once, as SYSDBA/SYSTEM)
    Re-run  : run uninstall.sql first (or scripts/reset_db.ps1)
    Output  : install.log in the database folder
    ====================================================================== */
@@ -27,25 +27,25 @@ PROMPT  Blood Bank Provenance System - installing into schema BLOODBANK
 PROMPT ================================================================
 
 -- 1. Tables (18): 12 business (incl. CHARGE_RATES, PAYMENTS), then 6 provenance
-@@schema/01_business_tables.sql
-@@schema/02_provenance_tables.sql
+@@schema/01_blood_bank_tables.sql
+@@schema/02_provenance_history_tables.sql
 
 -- 2. Reference data (before the audit triggers exist = baseline)
-@@seed/03_reference_data.sql
+@@seed/03_status_rules_staff_fridges.sql
 
 -- 3. Provenance engine and the 28 triggers
-@@packages/04_pkg_provenance.sql
-@@triggers/05_audit.sql
-@@triggers/06_provenance.sql
-@@triggers/07_cascade.sql
+@@packages/04_provenance_recorder.sql
+@@triggers/05_audit_log_triggers.sql
+@@triggers/06_status_test_lock_triggers.sql
+@@triggers/07_cascade_followup_triggers.sql
 
 -- 4. Every action staff can take
-@@packages/08_pkg_bank.sql
-@@packages/09_role_packages.sql
+@@packages/08_blood_bank_actions.sql
+@@packages/09_staff_role_actions.sql
 
 -- 5. Jobs, views and security
-@@jobs/11_jobs.sql
-@@security/12_roles_grants.sql
+@@jobs/11_expire_bags_job.sql
+@@security/12_views_roles_permissions.sql
 
 -- 6. Sample data (through the procedures, so it has real provenance):
 --    13 the demo stories, 14 enough records for every page and a full stock

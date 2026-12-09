@@ -1,6 +1,6 @@
 /* ======================================================================
    Blood Bank Provenance System - CSE464 Term Project
-   File    : tests/database/test_give_bag.sql
+   File    : tests/database/test_issue_bags_one_at_a_time.sql
    Purpose : Each bag of a 2-bag request is issued on its own. Checked in
              one transaction that is rolled back (the data is left as it was):
                1. bag 1 passes and is given while bag 2 is not crossmatched yet
