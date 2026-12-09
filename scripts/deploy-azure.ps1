@@ -29,7 +29,9 @@ try {
     $tar = Join-Path $env:TEMP 'bloodbank-deploy.tar'
     git archive --format=tar -o $tar HEAD
     Write-Host "  Sending the project to $Server ..." -ForegroundColor Gray
-    scp @sshArgs -q $tar "${target}:bloodbank.tar"
+    $ErrorActionPreference = 'Continue'
+    scp @sshArgs -q $tar "${target}:bloodbank.tar" 2>&1 | ForEach-Object { "$_" }
+    $ErrorActionPreference = 'Stop'
     if ($LASTEXITCODE -ne 0) { throw 'Could not copy to the server (is it running? is the IP right?)' }
     Remove-Item $tar
 
@@ -37,7 +39,11 @@ try {
     $remote = "sudo mkdir -p /opt/bloodbank && sudo chown `$USER: /opt/bloodbank && " +
               "tar -xf ~/bloodbank.tar -C /opt/bloodbank && rm ~/bloodbank.tar && " +
               "bash /opt/bloodbank/deploy/server-setup.sh $Domain $reset"
-    ssh @sshArgs $target $remote
+    # Windows PowerShell 5.1 turns any stderr text (apt, npm notices) into a
+    # stopping error under 'Stop': judge the remote run by its exit code only
+    $ErrorActionPreference = 'Continue'
+    ssh @sshArgs $target $remote 2>&1 | ForEach-Object { "$_" }
+    $ErrorActionPreference = 'Stop'
     if ($LASTEXITCODE -ne 0) { throw "Setup on the server failed (exit code $LASTEXITCODE)" }
     Write-Host "`n  Live at https://$Domain`n" -ForegroundColor Green
 }
