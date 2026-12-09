@@ -40,6 +40,8 @@ app.use(errorHandler);
 // the built website (npm run build -w frontend): files, and index.html for every page address
 const web = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'frontend', 'dist');
 if (existsSync(join(web, 'index.html'))) {
+  // files in assets/ carry a content hash in their name: cache them for a year
+  app.use('/assets', express.static(join(web, 'assets'), { immutable: true, maxAge: '1y' }));
   app.use(express.static(web, { index: false, maxAge: '1h' }));
   app.use((req, res, next) => {
     if (req.method !== 'GET' || req.path.startsWith('/api')) { next(); return; }

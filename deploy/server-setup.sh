@@ -34,6 +34,11 @@ if ! swapon --show | grep -q /swapfile; then
     grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab >/dev/null
 fi
 sudo timedatectl set-timezone Asia/Dhaka
+# BBR congestion control: the Bangladesh -> Azure route loses packets, and the
+# default (cubic) then crawls (a 190 KB file took 21 s; with BBR about 1 s)
+printf 'net.core.default_qdisc=fq\nnet.ipv4.tcp_congestion_control=bbr\nnet.ipv4.tcp_slow_start_after_idle=0\nnet.ipv4.tcp_mtu_probing=1\n' \
+    | sudo tee /etc/sysctl.d/90-bloodbank-net.conf >/dev/null
+sudo sysctl -q --system
 
 # ------------------------------------------------------------------ 2. software
 if ! command -v docker >/dev/null || ! command -v caddy >/dev/null; then
