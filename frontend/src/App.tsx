@@ -5,7 +5,7 @@
 // fades in when the page changes (motion).
 // Below the lg size (phones, tablets) the side menu becomes a top bar with a
 // menu button that slides the menu in; the page scrolls as a whole.
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router';
 import { motion } from 'motion/react';
 import { Droplet, Menu } from 'lucide-react';
@@ -31,7 +31,9 @@ export default function App() {
           {/* a record's own page (/donors/5, /bags/26 ...) gets the slim stock row */}
           <StockBar compact={/\/\d+$/.test(pathname)} />
           <motion.div key={pathname} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25, ease: 'easeOut' }}>
-            <Outlet />
+            <Suspense fallback={<div className="p-6 text-sm text-slate-400">Loading…</div>}>
+              <Outlet />
+            </Suspense>
           </motion.div>
         </div>
       </main>
