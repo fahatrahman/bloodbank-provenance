@@ -1,0 +1,32 @@
+{
+  "name": "bloodbank-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "tsx --test ../tests/app/roles.test.ts ../tests/app/api.test.ts"
+  },
+  "//": "Stage 3: npm i express oracledb zod cookie-parser cors jsonwebtoken bcryptjs dotenv && npm i -D typescript tsx @types/express @types/node @types/cors @types/cookie-parser @types/jsonwebtoken",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "oracledb": "^26.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.11",
+    "@types/oracledb": "^26.0.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

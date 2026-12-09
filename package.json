@@ -1,0 +1,17 @@
+{
+  "name": "bloodbank-provenance",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w backend && npm run build -w frontend",
+    "build:deliverables": "python scripts/build_deliverables.py"
+  },
+  "//": "Stage 3: npm i -D concurrently",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

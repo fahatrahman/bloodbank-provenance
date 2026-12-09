@@ -1,0 +1,9 @@
+.env
+.env.local
+node_modules/
+dist/
+*.log
+__pycache__/
+deliverables/*.sql
+tools/*.exe
+logs/

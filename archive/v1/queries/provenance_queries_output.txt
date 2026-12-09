@@ -1,0 +1,237 @@
+
+===== Q1  Why was bag DN1002-PLASMA discarded? (cause chain, from effect up to root cause)
+
+      STEP WHEN 		   ACTION_NAME		    ROLE	WHO		 REASON
+---------- ----------------------- ------------------------ ----------- ---------------- --------------------------------------------------------------
+	 1 2026-12-08 08:01:38.649 LOOKBACK		    SYSTEM	Arif Chowdhury	 Positive HCV result on donation DN1002
+	 2 2026-12-08 08:01:38.649 RECORD_TEST_RESULT	    LAB_OFFICER Arif Chowdhury	 Confirmatory NAT test from reference lab came back reactive
+
+2 rows selected.
+
+
+===== Q1b Evidence: the lab result change at the root of that chain
+
+TEST_CODE  RESULT_CHANGE	  ENTERED_BY	   WHEN 		   REASON
+---------- ---------------------- ---------------- ----------------------- --------------------------------------------------------------
+HCV	   NEGATIVE -> POSITIVE   Arif Chowdhury   2026-12-08 08:01:38.649 Confirmatory NAT test from reference lab came back reactive
+
+1 row selected.
+
+
+===== Q2  Why is donor NID1990031676 deferred? (cause chain)
+
+      STEP WHEN 		   ACTION_NAME		    ROLE	WHO		 REASON
+---------- ----------------------- ------------------------ ----------- ---------------- --------------------------------------------------------------
+	 1 2026-12-08 08:01:40.693 REACTION_TRACEBACK	    SYSTEM	Sabbir Hossain	 SEVERE INFECTION reaction of Rahim Mia to bag PL0001
+	 2 2026-12-08 08:01:40.687 REPORT_REACTION	    FRONT_DESK	Sabbir Hossain	 Fever 39.8 C and rigors 2 hours after platelets; blood culture
+											 positive
+
+
+2 rows selected.
+
+
+===== Q2b Eligibility history of donor NID1990031676
+
+WHEN			CHANGE			       DEFERRED UNTIL	    ACTION_NAME
+----------------------- ------------------------------ -------------------- ------------------------
+2026-12-08 08:01:40.702 ELIGIBLE -> TEMP_DEFERRED      2027-06-06	    REACTION_TRACEBACK
+
+1 row selected.
+
+
+===== Q3a Why was DN1002-RBC given to patient DGH-24-0101? - the approved crossmatch
+
+PATIENT 	       BAG		    SYSTEM_CHECK LAB_RESULT   CROSSMATCHED_BY  APPROVED_BY	WHEN			REASON_Q3				 COMPATIBILITY_RULE
+---------------------- -------------------- ------------ ------------ ---------------- ---------------- ----------------------- ---------------------------------------- ----------------------------
+Ayesha Siddiqua (A+)   DN1002-RBC (O+ RBC)  COMPATIBLE	 COMPATIBLE   Rumana Begum     Dr. Nadia Islam	2026-12-08 08:01:37.574 O+ red cells compatible with A+ patient; rule RBC: O+ -> A+ allowed
+																antibody screen negative
+
+
+1 row selected.
+
+
+===== Q3b Screening results of the source donation as known AT APPROVAL TIME vs today
+
+TEST_CODE  RESULT_AT_APPROVAL	 RESULT_TODAY
+---------- --------------------- ---------------------
+ABO_RH	   DONE O+		 DONE O+
+HBV	   NEGATIVE		 NEGATIVE
+HCV	   NEGATIVE		 POSITIVE
+HIV	   NEGATIVE		 NEGATIVE
+MALARIA    NEGATIVE		 NEGATIVE
+SYPHILIS   NEGATIVE		 NEGATIVE
+
+6 rows selected.
+
+
+===== Q4a The evidence: out-of-range reading(s) of CBC-FR-02
+
+UNIT	   READING_AT	       TEMPERATURE_C ALLOWED	ENTERED_BY	 FOUND_AT
+---------- ------------------- ------------- ---------- ---------------- -----------------------
+CBC-FR-02  2026-12-08 08:01:36		 9.5 2 to 6	Tariq Mahmud	 2026-12-08 08:01:39.669
+
+1 row selected.
+
+
+===== Q4b Bags inside CBC-FR-02 at that moment, and what the cascade did
+
+BARCODE 	   ENTERED UNIT 	   LEFT STOCK/UNIT	   ACTION_TAKEN 	      STATUS_NOW
+------------------ ----------------------- ----------------------- -------------------------- -----------
+DN1003-RBC	   2026-12-08 08:01:35.528			   AVAILABLE -> QUARANTINED   QUARANTINED
+DN1009-RBC	   2026-12-08 08:01:35.528 2026-12-08 08:01:37.612 ISSUED -> RECALLED	      RECALLED
+
+2 rows selected.
+
+
+===== Q5  Trace-back: patient DGH-24-0101 -> bags -> donations -> donors
+
+TRANSFUSION_ID TRANSFUSED_BAG LINEAGE_DEPTH DONATION  COLLECTED        COLLECTED_AT	      COLLECTED_BY     DONOR		    DONOR_NOW
+-------------- -------------- ------------- --------- ---------------- ---------------------- ---------------- -------------------- ---------------
+	     1 DN1002-RBC		  0 DN1002    2026-12-08 08:01 Central Blood Centre   Dr. Nadia Islam  Rubina Yasmin (O+)   PERM_DEFERRED
+
+1 row selected.
+
+
+===== Q6  Look-back: donor NID1990015838 -> every bag -> where it is now
+
+DONATION  BARCODE	     TYPE_CODE	STATUS_NOW  NOW IN (PATIENT OR UNIT)	     MEANING
+--------- ------------------ ---------- ----------- -------------------------------- ----------------
+DN1002	  DN1002-PLASMA      PLASMA	DISCARDED   CBC-FZ-01			     Destroyed
+DN1002	  DN1002-PLATELETS   PLATELETS	RECALLED    CBC-AG-01			     Must be returned
+DN1002	  DN1002-RBC	     RBC	TRANSFUSED  Ayesha Siddiqua (DGH-24-0101)    Notify doctor
+
+3 rows selected.
+
+
+===== Q7a Lineage of pooled bag PL0001 (one bag, several donors)
+
+       LVL ROLE       MADE_BY	BARCODE 	   TYPE_CODE  BLO  VOLUME_ML STATUS		  DONATION  DONOR
+---------- ---------- --------- ------------------ ---------- --- ---------- -------------------- --------- --------------------
+	-1 ANCESTOR   POOLED	DN1004-PLATELETS   PLATELETS  B+	  50 PROCESSED		  DN1004    Sadia Afrin
+	-1 ANCESTOR   POOLED	DN1008-PLATELETS   PLATELETS  B+	  50 PROCESSED		  DN1008    Moumita Das
+	 0 THIS BAG		PL0001		   PLATELETS  B+	 100 TRANSFUSED
+
+3 rows selected.
+
+
+===== Q7b Lineage of split bag DN1010-RBC (one bag, several children)
+
+       LVL ROLE       MADE_BY	BARCODE 	   TYPE_CODE  BLO  VOLUME_ML STATUS		  DONATION  DONOR
+---------- ---------- --------- ------------------ ---------- --- ---------- -------------------- --------- --------------------
+	 0 THIS BAG		DN1010-RBC	   RBC	      O+	 280 PROCESSED		  DN1010    Priya Saha
+	 1 DESCENDANT SPLIT	DN1010-RBC-S1	   RBC	      O+	 140 AVAILABLE
+	 1 DESCENDANT SPLIT	DN1010-RBC-S2	   RBC	      O+	 140 AVAILABLE
+
+3 rows selected.
+
+
+===== Q8  Actions by lab4 on BLOOD_COMPONENTS in the last 7 days
+
+WHEN			ACTION_NAME		 VIA	      OPERAT ROW      BAG		   CHANGE
+----------------------- ------------------------ ------------ ------ -------- -------------------- --------------------------
+2026-12-08 08:01:35.438 TEST_CLEARANCE		 cascade      UPDATE 1	      DN1001-RBC	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.438 TEST_CLEARANCE		 cascade      UPDATE 3	      DN1001-PLATELETS	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.438 TEST_CLEARANCE		 cascade      UPDATE 2	      DN1001-PLASMA	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.447 TEST_CLEARANCE		 cascade      UPDATE 4	      DN1002-RBC	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.447 TEST_CLEARANCE		 cascade      UPDATE 6	      DN1002-PLATELETS	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.447 TEST_CLEARANCE		 cascade      UPDATE 5	      DN1002-PLASMA	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.452 TEST_CLEARANCE		 cascade      UPDATE 7	      DN1003-RBC	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.452 TEST_CLEARANCE		 cascade      UPDATE 8	      DN1003-PLASMA	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.453 TEST_CLEARANCE		 cascade      UPDATE 9	      DN1003-PLATELETS	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.458 TEST_CLEARANCE		 cascade      UPDATE 10       DN1004-RBC	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.458 TEST_CLEARANCE		 cascade      UPDATE 12       DN1004-PLATELETS	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.458 TEST_CLEARANCE		 cascade      UPDATE 11       DN1004-PLASMA	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.465 TEST_CLEARANCE		 cascade      UPDATE 13       DN1005-RBC	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.465 TEST_CLEARANCE		 cascade      UPDATE 15       DN1005-PLATELETS	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.465 TEST_CLEARANCE		 cascade      UPDATE 14       DN1005-PLASMA	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.470 TEST_CLEARANCE		 cascade      UPDATE 16       DN1006-RBC	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.470 TEST_CLEARANCE		 cascade      UPDATE 18       DN1006-PLATELETS	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.470 TEST_CLEARANCE		 cascade      UPDATE 17       DN1006-PLASMA	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.476 TEST_CLEARANCE		 cascade      UPDATE 19       DN1007-RBC	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.476 TEST_CLEARANCE		 cascade      UPDATE 21       DN1007-PLATELETS	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.476 TEST_CLEARANCE		 cascade      UPDATE 20       DN1007-PLASMA	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.483 TEST_CLEARANCE		 cascade      UPDATE 22       DN1008-RBC	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.483 TEST_CLEARANCE		 cascade      UPDATE 24       DN1008-PLATELETS	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.483 TEST_CLEARANCE		 cascade      UPDATE 23       DN1008-PLASMA	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.488 TEST_CLEARANCE		 cascade      UPDATE 25       DN1009-RBC	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.488 TEST_CLEARANCE		 cascade      UPDATE 27       DN1009-PLATELETS	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.488 TEST_CLEARANCE		 cascade      UPDATE 26       DN1009-PLASMA	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.495 TEST_CLEARANCE		 cascade      UPDATE 28       DN1010-RBC	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.495 TEST_CLEARANCE		 cascade      UPDATE 30       DN1010-PLATELETS	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:35.495 TEST_CLEARANCE		 cascade      UPDATE 29       DN1010-PLASMA	   QUARANTINED -> AVAILABLE
+2026-12-08 08:01:38.653 LOOKBACK		 cascade      UPDATE 5	      DN1002-PLASMA	   AVAILABLE -> DISCARDED
+2026-12-08 08:01:38.654 LOOKBACK		 cascade      UPDATE 6	      DN1002-PLATELETS	   ISSUED -> RECALLED
+
+32 rows selected.
+
+
+===== Q9  Full life of bag DN1002-PLATELETS
+
+WHEN			EVENT	     DETAIL								    WHO 	     REASON
+----------------------- ------------ ---------------------------------------------------------------------- ---------------- --------------------------------------------------------------
+2026-12-08 08:01:35.444 LOCATION     (new) -> CBC-AG-01 						    Tariq Mahmud
+2026-12-08 08:01:35.444 STATUS	     (created) -> QUARANTINED						    Tariq Mahmud
+2026-12-08 08:01:35.447 STATUS	     QUARANTINED -> AVAILABLE  [automatic]				    Arif Chowdhury   All screening tests negative for donation DN1002
+2026-12-08 08:01:37.597 CROSSMATCH   request 2: rules COMPATIBLE, lab COMPATIBLE			    Rumana Begum
+2026-12-08 08:01:37.598 DECISION     crossmatch APPROVED						    Dr. Nadia Islam
+2026-12-08 08:01:37.598 STATUS	     AVAILABLE -> RESERVED  [automatic] 				    Dr. Nadia Islam  Crossmatch 2 approved for request 2
+2026-12-08 08:01:37.599 STATUS	     RESERVED -> ISSUED 						    Rumana Begum
+2026-12-08 08:01:38.654 STATUS	     ISSUED -> RECALLED  [automatic]					    Arif Chowdhury   Positive HCV result on donation DN1002
+2026-12-08 08:01:38.655 ALERT	     CRITICAL to FRONT_DESK: RECALL: bag DN1002-PLATELETS (request 2) was   (system)
+				     issued but must NOT be transfused. Return it to the lab. Cause:
+				     Positive HCV result on donation DN1002
+
+
+9 rows selected.
+
+
+===== Q10 DONORS rows changed by an admin: rebuilt just before and just after
+
+WHEN			ACTION_NAME		 ROW	  NAME_BEFORE	   PHONE_BEFORE PHONE_AFTER  ROW_AFTER	   REASON
+----------------------- ------------------------ -------- ---------------- ------------ ------------ ------------- --------------------------------------------------------------
+2026-12-08 08:01:37.640 ADMIN_CORRECT_RECORD	 7	  Rakib Hasan	   01711008638	01711999888  still exists  Donor phoned in: the number was mistyped at registration
+2026-12-08 08:01:37.642 ADMIN_DELETE_RECORD	 13	  Hasan Mahmud	   01711001234		     DELETED	   Duplicate of donor Hasan Mahmud, registered again with a
+														   mistyped NID
+
+
+2 rows selected.
+
+
+===== Q11 Bags whose state changed since just before the HCV result was entered
+
+BARCODE 	   TYPE_CODE  BLO STATUS_THEN UNIT_THEN  STATUS_NOW
+------------------ ---------- --- ----------- ---------- -----------
+DN1002-PLASMA	   PLASMA     O+  AVAILABLE   CBC-FZ-01  DISCARDED
+DN1003-RBC	   RBC	      A+  AVAILABLE   CBC-FR-02  QUARANTINED
+DN1004-PLASMA	   PLASMA     B+  AVAILABLE   CBC-FZ-01  QUARANTINED
+DN1004-RBC	   RBC	      B+  RESERVED    CBC-FR-01  QUARANTINED
+DN1008-PLASMA	   PLASMA     B+  AVAILABLE   CBC-FZ-01  QUARANTINED
+DN1002-PLATELETS   PLATELETS  O+  ISSUED      CBC-AG-01  RECALLED
+DN1009-RBC	   RBC	      A+  ISSUED      CBC-FR-02  RECALLED
+
+7 rows selected.
+
+
+===== Q12 Corrections, reversals, overrides and emergency decisions
+
+WHEN			WHAT			     DETAIL								    ROLE	WHO		 REASON
+----------------------- ---------------------------- ---------------------------------------------------------------------- ----------- ---------------- --------------------------------------------------------------
+2026-12-08 08:01:37.627 Emergency release	     COMPONENT DN1006-RBC: AVAILABLE -> ISSUED				    LAB_OFFICER Kamal Uddin	 Massive bleeding after a road accident; patient cannot wait
+																			 for a crossmatch
+
+2026-12-08 08:01:37.640 Admin update of record	     DONORS row 7							    ADMIN	Farhana Admin	 Donor phoned in: the number was mistyped at registration
+2026-12-08 08:01:37.642 Admin delete of record	     DONORS row 13							    ADMIN	Farhana Admin	 Duplicate of donor Hasan Mahmud, registered again with a
+																			 mistyped NID
+
+2026-12-08 08:01:37.643 Clearance taken back	     COMPONENT DN1008-RBC: RESERVED -> QUARANTINED			    LAB_OFFICER Tariq Mahmud	 Re-inspection before issue: haemolysis visible in the attached
+																			 segment
+
+2026-12-08 08:01:37.648 Admin decision		     COMPONENT DN1005-PLASMA: QUARANTINED -> AVAILABLE			    ADMIN	Farhana Admin	 Label checked against the donation record and re-printed
+2026-12-08 08:01:37.648 Admin decision		     COMPONENT DN1008-RBC: QUARANTINED -> DISCARDED			    ADMIN	Farhana Admin	 Reviewed lab2's report: haemolysed unit is not safe to
+																			 transfuse
+
+2026-12-08 08:01:37.648 Clearance taken back	     COMPONENT DN1005-PLASMA: AVAILABLE -> QUARANTINED			    LAB_OFFICER Sumaiya Khan	 Label smudged: donation number not readable
+2026-12-08 08:01:38.649 Lab result corrected	     DN1002 HCV: NEGATIVE -> POSITIVE					    LAB_OFFICER Arif Chowdhury	 Confirmatory NAT test from reference lab came back reactive
+
+8 rows selected.
+

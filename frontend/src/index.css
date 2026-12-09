@@ -1,0 +1,43 @@
+/* Blood Bank Provenance System - CSE464 Term Project
+   frontend/src/index.css - Tailwind entry and a few shared styles */
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+}
+
+@layer base {
+  body { @apply bg-slate-100 text-slate-800 antialiased; }
+  h1, h2, h3 { @apply text-slate-900; }
+}
+
+@layer components {
+  .input {
+    @apply block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm shadow-xs
+           placeholder:text-slate-400 focus:border-red-500 focus:ring-2 focus:ring-red-500/20 focus:outline-none
+           disabled:bg-slate-100 disabled:text-slate-500;
+  }
+  .th { @apply px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500; }
+  .td { @apply px-3 py-2 align-top text-sm; }
+  .mono { @apply font-mono text-[0.8rem] whitespace-nowrap; }
+}
+
+/* the site is light only; React Flow would otherwise follow the system theme */
+:root { color-scheme: light; }
+.react-flow { color-scheme: light; }
+
+/* printing a receipt: only the receipt is printed */
+@media print {
+  body * { visibility: hidden; }
+  .receipt-print, .receipt-print * { visibility: visible; }
+  .receipt-print { position: fixed; inset: 0 auto auto 0; width: 100%; border: 0; }
+  .no-print { display: none !important; }
+}
+
+/* sign-in page: a glow runs along Donor -> Lab -> Patient */
+@keyframes login-glow { from { left: -4rem; } to { left: 100%; } }
+.login-glow { animation: login-glow 2.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .login-glow { animation: none; } }
