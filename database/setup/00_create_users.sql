@@ -65,7 +65,8 @@ GRANT CREATE SESSION, CREATE TABLE, CREATE VIEW, CREATE SEQUENCE,
       CREATE PROCEDURE, CREATE TRIGGER, CREATE TYPE, CREATE JOB,
       CREATE SYNONYM
    TO bloodbank;
-GRANT CREATE ROLE TO bloodbank;           -- for ROLE_FRONT_DESK / ROLE_LAB / ROLE_ADMIN (security/12)
+-- for ROLE_FRONT_DESK / ROLE_LAB / ROLE_ADMIN (security/12)
+GRANT CREATE ROLE TO bloodbank;
 
 -- 5. The web app account may only log in. Everything else is granted
 --    by BLOODBANK in security/12_roles_grants.sql.
