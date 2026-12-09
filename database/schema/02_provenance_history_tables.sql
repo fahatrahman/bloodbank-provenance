@@ -1,15 +1,18 @@
 /* ======================================================================
    Blood Bank Provenance System - CSE464 Term Project
    File    : database/schema/02_provenance_history_tables.sql
-   Purpose : The 5 provenance tables.
+   Purpose : The 6 provenance tables.
                CHANGE_CONTEXT    - WHO did WHAT and WHY (one row per action;
                                    automatic follow-ups point to their cause)
                AUDIT_LOG         - every row change, before and after (JSON),
                                    hash-chained so tampering is detectable
                STATUS_HISTORY    - every state change of a sample, donation or bag
                TEST_RESULT_AUDIT - every test result entered or changed
+               DECISION_INPUTS   - the facts each decision was made on, frozen
+                                   at that moment (crossmatch, screening, issue)
                ALERTS            - problems found automatically, for one role
-             All five are append-only (TRG_LOCK_* triggers).
+             All six are append-only (TRG_LOCK_* triggers; an alert may
+             only be acknowledged, once).
    Run as  : BLOODBANK (called by database/install.sql)
    ====================================================================== */
 

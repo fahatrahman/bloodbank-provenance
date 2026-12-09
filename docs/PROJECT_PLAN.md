@@ -89,7 +89,7 @@ database/
   setup/00_create_database_accounts.sql        once, as SYSTEM: users BLOODBANK and BB_APP (+ 01_create_staff_role_accounts.sql: BB_DESK, BB_LAB, BB_ADMIN)
   install.sql / uninstall.sql      build / remove everything (install.log)
   schema/01_blood_bank_tables.sql    12 tables (incl. CHARGE_RATES, PAYMENTS)
-  schema/02_provenance_history_tables.sql  5 provenance tables
+  schema/02_provenance_history_tables.sql  6 provenance tables (incl. DECISION_INPUTS)
   seed/03_status_rules_staff_fridges.sql       state rules, staff, fridges
   packages/04_provenance_recorder.sql   who/why, audit writer, hash chain, time travel
   triggers/05_audit_log_triggers.sql            generates the 10 audit triggers

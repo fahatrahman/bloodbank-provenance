@@ -13,7 +13,7 @@ This follows the faculty's 9-section template, with our content mapped to each s
    - Table list with keys, plus the normalization argument (third normal form; test results as columns of DONATIONS, since every donation has the same 6 tests)
    - The 3 state machines (diagrams) and the `STATUS_RULES` design
 3. **Audit Table Design**
-   - Figure and SQL code for each of the 5 provenance tables (CHANGE_CONTEXT, AUDIT_LOG, STATUS_HISTORY, TEST_RESULT_AUDIT, ALERTS)
+   - Figure and SQL code for each of the 6 provenance tables (CHANGE_CONTEXT, AUDIT_LOG, STATUS_HISTORY, TEST_RESULT_AUDIT, DECISION_INPUTS, ALERTS)
    - Captured metadata: action, time, staff, role, database user, host, reason, before and after JSON, table and row, cause (parent action), hash
 4. **Trigger and Procedure Implementation**
    - Generic audit triggers (show the generator and one generated trigger)
