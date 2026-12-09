@@ -147,7 +147,7 @@ sudo systemctl restart bloodbank
 
 # ------------------------------------------------------------------ 7. https
 say "Setting up https://$DOMAIN"
-printf '%s {\n    encode zstd gzip\n    reverse_proxy 127.0.0.1:4500\n}\n' "$DOMAIN" | sudo tee /etc/caddy/Caddyfile >/dev/null
+printf '%s {\n    encode gzip\n    reverse_proxy 127.0.0.1:4500\n}\n' "$DOMAIN" | sudo tee /etc/caddy/Caddyfile >/dev/null
 sudo systemctl reload caddy 2>/dev/null || sudo systemctl restart caddy
 
 for i in $(seq 1 30); do
