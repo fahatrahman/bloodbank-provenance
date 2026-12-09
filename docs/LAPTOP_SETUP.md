@@ -132,6 +132,55 @@ Open the link on your phone. Sign in as `desk1` / `123456`. Press Enter in the w
 
 ---
 
+## Part 3: keeping the laptop up to date (Git)
+
+The project is in a private GitHub repository. Changes are made on the main PC,
+sent to GitHub, and pulled onto the laptop. The `.env` files (passwords) and
+`tools\cloudflared.exe` are **not** in Git, so they never reach GitHub; the
+laptop keeps its own copies.
+
+### Once: replace the zipped copy with a Git copy
+
+1. Install Git for Windows from <https://git-scm.com/download/win> (default options).
+2. Rename the zipped folder, for example `D:\CSE464\project` to `D:\CSE464\project-zip`.
+3. In PowerShell, inside `D:\CSE464`, download the project
+   (use your repository's address):
+
+   ```powershell
+   git clone https://github.com/YOUR-NAME/YOUR-REPO.git project
+   ```
+
+   The first time, a GitHub sign-in window opens. Sign in there.
+4. From `project-zip`, copy these into the new `project` folder, to the same places:
+   `.env`, `backend\.env` and `tools\cloudflared.exe`.
+5. Inside `D:\CSE464\project`, run `npm install`, then `npm run build`. The database
+   is already built, so you don't need to rebuild it.
+6. When START-DEMO works from the new folder, you can delete `project-zip`.
+
+### On the main PC, after a change
+
+```powershell
+git add -A
+git commit -m "What changed"
+git push
+```
+
+### On the laptop, to get the change
+
+```powershell
+.\scripts\update.ps1
+```
+
+It downloads only the changed files and rebuilds the website and the API. If the
+database scripts changed, it asks whether to rebuild the database. Rebuilding
+replaces the laptop's data with the sample data, so answer `n` if you want to keep
+what you entered there. Then restart START-DEMO.
+
+Don't edit files on the laptop: keep every change on the main PC, so the two
+copies never disagree.
+
+---
+
 ## If something goes wrong
 
 | Message | What to do |
