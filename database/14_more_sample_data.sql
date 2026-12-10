@@ -1,6 +1,6 @@
 /* ======================================================================
    Blood Bank Provenance System - CSE464 Term Project
-   File    : database/seed/14_more_sample_data.sql
+   File    : database/14_more_sample_data.sql
    Purpose : More demo data, so every page and every tab of the web app
              shows at least five records, and every blood group has a good
              stock of red cells, plasma and platelets. Like 13, it goes

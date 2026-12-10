@@ -57,8 +57,8 @@ for rel in parts:
 
 (OUT / "BloodBank_Setup.sql").write_text(header + "".join(body) + "\nEXIT\n", encoding="utf-8")
 # the users script runs 01_create_staff_role_accounts.sql: put it inline, so it is one file
-users = (DB / "setup" / "00_create_database_accounts.sql").read_text(encoding="utf-8")
-roles = (DB / "setup" / "01_create_staff_role_accounts.sql").read_text(encoding="utf-8").strip()
+users = (DB / "00_create_database_accounts.sql").read_text(encoding="utf-8")
+roles = (DB / "01_create_staff_role_accounts.sql").read_text(encoding="utf-8").strip()
 roles = re.sub(r"^PROMPT Role accounts ready.*$", "", roles, flags=re.M)
 users = users.replace("@@01_create_staff_role_accounts.sql", roles)
 (OUT / "BloodBank_Create_Accounts.sql").write_text(users, encoding="utf-8")

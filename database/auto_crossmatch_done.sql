@@ -1,6 +1,6 @@
 /* ======================================================================
    Blood Bank Provenance System - CSE464 Term Project
-   File    : database/migrations/auto_crossmatch_done.sql
+   File    : database/auto_crossmatch_done.sql
    Purpose : A request now becomes CROSSMATCH_DONE by itself when the last
              bag it needs passes the crossmatch (before, it stayed at
              CROSSMATCHING until the blood was issued). For a database that
@@ -9,7 +9,7 @@
                2. PKG_BANK with the automatic step
                3. requests that already have all their bags passed are
                   moved on once, recorded as an automatic step with a reason
-   Run as  : BLOODBANK, from database\migrations (scripts\migrate_crossmatch_done.ps1)
+   Run as  : BLOODBANK, from database (scripts\migrate_crossmatch_done.ps1)
    ====================================================================== */
 SET DEFINE OFF SERVEROUTPUT ON
 WHENEVER SQLERROR EXIT FAILURE ROLLBACK
@@ -24,7 +24,7 @@ COMMIT;
 
 PROMPT --- 2: PKG_BANK
 WHENEVER SQLERROR CONTINUE
-@@../packages/08_blood_bank_actions.sql
+@@08_blood_bank_actions.sql
 EXEC DBMS_UTILITY.compile_schema(USER, FALSE)
 WHENEVER SQLERROR EXIT FAILURE ROLLBACK
 

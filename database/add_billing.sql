@@ -1,10 +1,10 @@
 /* ======================================================================
    Blood Bank Provenance System - CSE464 Term Project
-   File    : database/migrations/add_billing.sql
+   File    : database/add_billing.sql
    Purpose : Adds billing to a database that is already installed, keeping
              its data (a fresh install.sql already contains all of this):
-               1. CHARGE_RATES and PAYMENTS (same DDL as schema/01)
-               2. the price list (same rows as seed/03)
+               1. CHARGE_RATES and PAYMENTS (same DDL as 01_blood_bank_tables)
+               2. the price list (same rows as 03_status_rules_staff_fridges)
                3. a PAYMENTS row for every request made before billing
                   (paid by whoever made the request, at that time; refunded
                   if it was cancelled before the crossmatch was done)
@@ -98,11 +98,11 @@ COMMIT;
 
 PROMPT --- 4: packages, audit trigger, grants
 WHENEVER SQLERROR CONTINUE
-@@../packages/04_provenance_recorder.sql
-@@../triggers/05_audit_log_triggers.sql
-@@../packages/08_blood_bank_actions.sql
-@@../packages/09_staff_role_actions.sql
-@@../security/12_views_roles_permissions.sql
+@@04_provenance_recorder.sql
+@@05_audit_log_triggers.sql
+@@08_blood_bank_actions.sql
+@@09_staff_role_actions.sql
+@@12_views_roles_permissions.sql
 
 PROMPT --- recompile, then check
 EXEC DBMS_UTILITY.compile_schema(USER, FALSE)

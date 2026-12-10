@@ -1,6 +1,6 @@
 /* ======================================================================
    Blood Bank Provenance System - CSE464 Term Project
-   File    : database/triggers/06_status_test_lock_triggers.sql
+   File    : database/06_status_test_lock_triggers.sql
    Purpose : 13 hand-written provenance triggers.
                TRG_STATE_DONATION / _BAG / _REQUEST
                    check the move against STATUS_RULES, block unsafe moves,

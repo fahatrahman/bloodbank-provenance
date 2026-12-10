@@ -1,6 +1,6 @@
 /* ======================================================================
    Blood Bank Provenance System - CSE464 Term Project
-   File    : database/setup/01_create_staff_role_accounts.sql
+   File    : database/01_create_staff_role_accounts.sql
    Purpose : One database account per kind of staff, so the DATABASE (not
              only the app) stops a front-desk session from running a lab or
              admin action:
@@ -8,7 +8,7 @@
                BB_LAB   -> ROLE_LAB        -> EXECUTE on PKG_LAB only
                BB_ADMIN -> ROLE_ADMIN      -> PKG_ADMIN (+ the other two)
              (the roles and grants themselves are made by BLOODBANK in
-             security/12_views_roles_permissions.sql).
+             12_views_roles_permissions.sql).
              The three accounts have NO password (schema-only accounts):
              nobody can sign in to them directly. Only BB_APP may open a
              session as one of them (proxy authentication):

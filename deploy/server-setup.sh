@@ -102,10 +102,10 @@ if [ "$has_user" != "1" ]; then
     say "Creating the database accounts (00_create_database_accounts.sql)"
     # the script asks for two passwords with ACCEPT ... HIDE (keyboard only):
     # run a copy without those two lines and DEFINE the answers instead
-    sed '/^ACCEPT /d' "$APP/database/setup/00_create_database_accounts.sql" > "$APP/database/setup/.00_auto.sql"
-    printf 'CONNECT system/%s@//localhost:1521/FREEPDB1\nDEFINE bb_pwd = "%s"\nDEFINE app_pwd = "%s"\n@setup/.00_auto.sql\nEXIT\n' \
+    sed '/^ACCEPT /d' "$APP/database/00_create_database_accounts.sql" > "$APP/database/.00_auto.sql"
+    printf 'CONNECT system/%s@//localhost:1521/FREEPDB1\nDEFINE bb_pwd = "%s"\nDEFINE app_pwd = "%s"\n@.00_auto.sql\nEXIT\n' \
         "$ORACLE_PWD" "$BLOODBANK_PASSWORD" "$BB_APP_PASSWORD" | sql
-    rm -f "$APP/database/setup/.00_auto.sql"
+    rm -f "$APP/database/.00_auto.sql"
 fi
 
 tables=$(printf 'CONNECT bloodbank/%s@//localhost:1521/FREEPDB1\nSET HEADING OFF FEEDBACK OFF PAGESIZE 0\nSELECT COUNT(*) FROM user_tables;\nEXIT\n' "$BLOODBANK_PASSWORD" | sql | tr -dc '0-9')

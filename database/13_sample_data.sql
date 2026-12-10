@@ -1,6 +1,6 @@
 /* ======================================================================
    Blood Bank Provenance System - CSE464 Term Project
-   File    : database/seed/13_sample_data.sql
+   File    : database/13_sample_data.sql
    Purpose : Demo data, entered ONLY through PKG_BANK, exactly as the
              staff would through the web app. So every row already has
              its full provenance (who, role, why, before/after, causes).

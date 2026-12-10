@@ -55,7 +55,7 @@ Unzip it on the laptop, for example to `D:\CSE464\project`.
 Open PowerShell in the project folder:
 
 ```powershell
-sqlplus system@localhost:1521/freepdb1 "@database/setup/00_create_database_accounts.sql"
+sqlplus system@localhost:1521/freepdb1 "@database/00_create_database_accounts.sql"
 ```
 
 It asks for the SYSTEM password, then for two new passwords. Type **the same

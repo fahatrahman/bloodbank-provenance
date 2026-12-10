@@ -8,7 +8,7 @@ import { currentRole, withConnection, oracledb } from './oracle.js';
 import type { StaffRole } from '../types.js';
 
 // Routes name the procedure as pkg_bank.<name>; it is called through the
-// role's own package (database/packages/09_staff_role_actions.sql), the only
+// role's own package (database/09_staff_role_actions.sql), the only
 // one its database account may run.
 const DESK = ['register_donor', 'update_donor', 'check_in_donor', 'register_patient', 'update_patient',
   'request_blood', 'cancel_request', 'record_transfusion'];

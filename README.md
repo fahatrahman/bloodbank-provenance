@@ -10,8 +10,8 @@ A provenance-enabled relational database on Oracle Database 23ai Free (26ai). It
 
 1. **One time, as SYSTEM:** create the users.
 
-   sqlplus system@localhost:1521/freepdb1 @database/setup/00_create_database_accounts.sql   (also creates BB_DESK, BB_LAB, BB_ADMIN)
-   sqlplus system@localhost:1521/freepdb1 @database/setup/00_create_database_accounts.sql
+   sqlplus system@localhost:1521/freepdb1 @database/00_create_database_accounts.sql   (also creates BB_DESK, BB_LAB, BB_ADMIN)
+   sqlplus system@localhost:1521/freepdb1 @database/00_create_database_accounts.sql
    ```
 
 2. **Build the whole database** from inside the `database` folder:

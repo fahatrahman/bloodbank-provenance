@@ -66,12 +66,12 @@ the lab officer's action that caused it.
 
 | Object | Count | Where |
 |---|---|---|
-| Tables | 18 (12 business + 6 provenance) | `database/schema/01_blood_bank_tables.sql`, `02_provenance_history_tables.sql` |
-| Triggers | 23 | `database/triggers/05_audit_log_triggers.sql` (generated), `06_status_test_lock_triggers.sql`, `07_cascade_followup_triggers.sql` |
-| Packages | 3: PKG_PROVENANCE, PKG_CASCADE, PKG_BANK | `database/packages/04_provenance_recorder.sql`, `triggers/07_cascade_followup_triggers.sql`, `packages/08_blood_bank_actions.sql` |
-| Views | 5: V_BAG_FATE, V_STATUS_TRAIL, V_TEST_CHANGES, V_AUDIT_TRAIL, V_OPEN_ALERTS | `database/security/12_views_roles_permissions.sql` |
+| Tables | 18 (12 business + 6 provenance) | `database/01_blood_bank_tables.sql`, `02_provenance_history_tables.sql` |
+| Triggers | 23 | `database/05_audit_log_triggers.sql` (generated), `06_status_test_lock_triggers.sql`, `07_cascade_followup_triggers.sql` |
+| Packages | 3: PKG_PROVENANCE, PKG_CASCADE, PKG_BANK | `database/04_provenance_recorder.sql`, `07_cascade_followup_triggers.sql`, `08_blood_bank_actions.sql` |
+| Views | 5: V_BAG_FATE, V_STATUS_TRAIL, V_TEST_CHANGES, V_AUDIT_TRAIL, V_OPEN_ALERTS | `database/12_views_roles_permissions.sql` |
 | Roles | 3: ROLE_FRONT_DESK -> BB_DESK, ROLE_LAB -> BB_LAB, ROLE_ADMIN -> BB_ADMIN (no passwords; reached through BB_APP) | same file |
-| Scheduled job | 1: JOB_EXPIRE_BAGS (hourly) | `database/jobs/11_expire_bags_job.sql` |
+| Scheduled job | 1: JOB_EXPIRE_BAGS (hourly) | `database/11_expire_bags_job.sql` |
 | Provenance queries | 14 (why: Q1-Q4 + Q14, where: Q5-Q8, how: Q9-Q13) | `queries/provenance_queries.sql` |
 | Demo scenarios | 5 (each rolls back) | `queries/demo_scenarios.sql` |
 | Cascade tests | 27 checks | `tests/database/test_cascade_followups.sql` |
@@ -86,20 +86,20 @@ State diagrams: `docs/diagrams/state_diagrams.md` (generated from STATUS_RULES);
 
 ```
 database/
-  setup/00_create_database_accounts.sql        once, as SYSTEM: users BLOODBANK and BB_APP (+ 01_create_staff_role_accounts.sql: BB_DESK, BB_LAB, BB_ADMIN)
+  00_create_database_accounts.sql        once, as SYSTEM: users BLOODBANK and BB_APP (+ 01_create_staff_role_accounts.sql: BB_DESK, BB_LAB, BB_ADMIN)
   install.sql / uninstall.sql      build / remove everything (install.log)
-  schema/01_blood_bank_tables.sql    12 tables (incl. CHARGE_RATES, PAYMENTS)
-  schema/02_provenance_history_tables.sql  6 provenance tables (incl. DECISION_INPUTS)
-  seed/03_status_rules_staff_fridges.sql       state rules, staff, fridges
-  packages/04_provenance_recorder.sql   who/why, audit writer, hash chain, time travel
-  triggers/05_audit_log_triggers.sql            generates the 10 audit triggers
-  triggers/06_status_test_lock_triggers.sql       state, test-result and lock triggers
-  triggers/07_cascade_followup_triggers.sql          PKG_CASCADE + the 5 cascade triggers
-  packages/08_blood_bank_actions.sql         every staff action
-  jobs/11_expire_bags_job.sql                 hourly expiry job
-  security/12_views_roles_permissions.sql     views, roles, grants
-  seed/13_sample_data.sql          the demo stories, entered through PKG_BANK
-  seed/14_more_sample_data.sql     5+ records for every page, 6 donors of every group in stock
+  01_blood_bank_tables.sql    12 tables (incl. CHARGE_RATES, PAYMENTS)
+  02_provenance_history_tables.sql  6 provenance tables (incl. DECISION_INPUTS)
+  03_status_rules_staff_fridges.sql       state rules, staff, fridges
+  04_provenance_recorder.sql   who/why, audit writer, hash chain, time travel
+  05_audit_log_triggers.sql            generates the 10 audit triggers
+  06_status_test_lock_triggers.sql       state, test-result and lock triggers
+  07_cascade_followup_triggers.sql          PKG_CASCADE + the 5 cascade triggers
+  08_blood_bank_actions.sql         every staff action
+  11_expire_bags_job.sql                 hourly expiry job
+  12_views_roles_permissions.sql     views, roles, grants
+  13_sample_data.sql          the demo stories, entered through PKG_BANK
+  14_more_sample_data.sql     5+ records for every page, 6 donors of every group in stock
 queries/provenance_queries.sql     14 queries with sample outputs
 queries/demo_scenarios.sql         viva demos S1-S5
 tests/database/                    verify_install.sql, test_cascade_followups.sql, test_staff_role_permissions.sql

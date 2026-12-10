@@ -1,13 +1,13 @@
 /* ======================================================================
    Blood Bank Provenance System - CSE464 Term Project
-   File    : database/setup/00_create_database_accounts.sql
+   File    : database/00_create_database_accounts.sql
    Purpose : One-time setup. Creates the database accounts the project uses.
    Run as  : SYSDBA or SYSTEM (run ONCE, before install.sql)
-               sqlplus / as sysdba @database/setup/00_create_database_accounts.sql
+               sqlplus / as sysdba @database/00_create_database_accounts.sql
    Creates :
      - BLOODBANK : schema owner (every table, trigger and package lives here)
      - BB_APP    : account used by the web app. It gets EXECUTE on the
-                   packages only (granted in security/12), never direct
+                   packages only (granted in 12_views_roles_permissions.sql), never direct
                    INSERT/UPDATE/DELETE, so every change goes through the
                    audited procedures. It signs staff in; for every action
                    it then opens a session AS the staff member's role account:
@@ -65,11 +65,11 @@ GRANT CREATE SESSION, CREATE TABLE, CREATE VIEW, CREATE SEQUENCE,
       CREATE PROCEDURE, CREATE TRIGGER, CREATE TYPE, CREATE JOB,
       CREATE SYNONYM
    TO bloodbank;
--- for ROLE_FRONT_DESK / ROLE_LAB / ROLE_ADMIN (security/12)
+-- for ROLE_FRONT_DESK / ROLE_LAB / ROLE_ADMIN (12_views_roles_permissions.sql)
 GRANT CREATE ROLE TO bloodbank;
 
 -- 5. The web app account may only log in. Everything else is granted
---    by BLOODBANK in security/12_views_roles_permissions.sql.
+--    by BLOODBANK in 12_views_roles_permissions.sql.
 GRANT CREATE SESSION TO bb_app;
 
 UNDEFINE bb_pwd

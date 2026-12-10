@@ -3,8 +3,8 @@
 
 STEP WHEN			ACTION		       ROLE	   WHO		    REASON
 ---- -------------------------- ---------------------- ----------- ---------------- ------------------------------------------------------------
-   1 2026-12-09 12:36:53.254 AM DONATION_FAILED        SYSTEM	   Dr. Nadia Islam  Donation DN1003 failed after it had passed
-   2 2026-12-09 12:36:53.250 AM FAIL_DONATION	       LAB_OFFICER Dr. Nadia Islam  Donor called back: diagnosed with hepatitis B one week after
+   1 2026-12-10 07:28:15.335 AM DONATION_FAILED        SYSTEM	   Dr. Nadia Islam  Donation DN1003 failed after it had passed
+   2 2026-12-10 07:28:15.332 AM FAIL_DONATION	       LAB_OFFICER Dr. Nadia Islam  Donor called back: diagnosed with hepatitis B one week after
 										    donating
 
 
@@ -15,7 +15,7 @@ STEP WHEN			ACTION		       ROLE	   WHO		    REASON
 
 WHEN			   CHANGE			ACTION		       WHO		REASON
 -------------------------- ---------------------------- ---------------------- ---------------- ------------------------------------------------------------
-2026-12-09 12:36:53.278 AM ELIGIBLE -> DEFERRED 	DONATION_FAILED        Dr. Nadia Islam	Donation DN1003 failed after it had passed
+2026-12-10 07:28:15.353 AM ELIGIBLE -> DEFERRED 	DONATION_FAILED        Dr. Nadia Islam	Donation DN1003 failed after it had passed
 
 1 row selected.
 
@@ -25,7 +25,7 @@ WHEN			   CHANGE			ACTION		       WHO		REASON
 				       PATIENT										  ABO/Rh
 BAG		  GROUP PATIENT        GROUP   WHAT					    RESULT	 WHO		  OK	 WHEN
 ----------------- ----- -------------- ------- -------------------------------------------- ------------ ---------------- ------ --------------------------
-DN1003-RBC	  B+	Hasan Ali      B+      Request 2, Dr. Haque			    COMPATIBLE	 Dr. Nadia Islam  Y	 2026-12-09 12:36 AM
+DN1003-RBC	  B+	Hasan Ali      B+      Request 2, Dr. Haque			    COMPATIBLE	 Dr. Nadia Islam  Y	 2026-12-10 07:28 AM
 
 1 row selected.
 
@@ -34,10 +34,10 @@ DN1003-RBC	  B+	Hasan Ali      B+      Request 2, Dr. Haque			    COMPATIBLE	 Dr
 
 WHEN			   CHANGE			ACTION		       ROLE	   AFTER ACTION 	WHO		 REASON
 -------------------------- ---------------------------- ---------------------- ----------- -------------------- ---------------- ------------------------------------------------------------
-2026-12-09 12:36:53.148 AM IN_TESTING -> IN_STOCK	BAGS_TO_STOCK	       automatic   SCREENING_DECISION	Tariq Mahmud	 Donation DN1006 passed screening
-2026-12-09 12:36:53.290 AM IN_STOCK -> QUARANTINED	FRIDGE_FAULT	       automatic   RECORD_TEMPERATURE	Dr. Nadia Islam  FR-02 read 9 C (safe 2 to 6 C)
-2026-12-09 12:36:53.300 AM QUARANTINED -> IN_STOCK	RELEASE_BAG	       ADMIN				Farhana Akter	 Out of range under 30 minutes; bag checked and safe
-2026-12-09 12:36:53.336 AM IN_STOCK -> RESERVED 	BAG_RESERVED	       automatic   CROSSMATCH_BAG	Tariq Mahmud	 Kept for Fatema Khatun (H-1002, request 5)
+2026-12-10 07:28:15.214 AM IN_TESTING -> IN_STOCK	BAGS_TO_STOCK	       automatic   SCREENING_DECISION	Tariq Mahmud	 Donation DN1006 passed screening
+2026-12-10 07:28:15.363 AM IN_STOCK -> QUARANTINED	FRIDGE_FAULT	       automatic   RECORD_TEMPERATURE	Dr. Nadia Islam  FR-02 read 9 C (safe 2 to 6 C)
+2026-12-10 07:28:15.371 AM QUARANTINED -> IN_STOCK	RELEASE_BAG	       ADMIN				Farhana Akter	 Out of range under 30 minutes; bag checked and safe
+2026-12-10 07:28:15.407 AM IN_STOCK -> RESERVED 	BAG_RESERVED	       automatic   CROSSMATCH_BAG	Tariq Mahmud	 Kept for Fatema Khatun (H-1002, request 5)
 
 4 rows selected.
 
@@ -46,7 +46,7 @@ WHEN			   CHANGE			ACTION		       ROLE	   AFTER ACTION 	WHO		 REASON
 
 BAG		  WHEN			     DONATION  DONOR		DONATION NOW ELIGIBILITY
 ----------------- -------------------------- --------- ---------------- ------------ -----------
-DN1003-RBC	  2026-12-09 12:36 AM	     DN1003    Salma Begum	FAILED	     DEFERRED
+DN1003-RBC	  2026-12-10 07:28 AM	     DN1003    Salma Begum	FAILED	     DEFERRED
 
 1 row selected.
 
@@ -79,32 +79,35 @@ FAIL_DONATION				 Dr. Nadia Islam	     1							     0
 
 ACTION			    TIMES ROWS_CHANGED AUTOMATIC_FOLLOW_UPS
 ---------------------- ---------- ------------ --------------------
-COLLECT_BLOOD			8	    28			  0
-RECORD_TESTS			6	     6			 12
-START_TESTING			6	     6			  0
-MARK_SAMPLE_COLLECTED		5	     5			  0
-CROSSMATCH_BAG			4	     4			  4
-FINISH_CROSSMATCH		4	     4			  0
+START_TESTING		       54	    54			  0
+COLLECT_BLOOD		       36	   140			  0
+RECORD_TESTS		       32	    32			 64
+CROSSMATCH_BAG			8	     8			 13
+MARK_SAMPLE_COLLECTED		8	     8			  0
+START_CROSSMATCH		6	     6			  0
+FINISH_CROSSMATCH		4	     0			  0
 ISSUE_BLOOD			4	     8			  0
-START_CROSSMATCH		4	     4			  0
+QUARANTINE_BAG			3	     3			  1
 RECORD_TEMPERATURE		2	     2			  1
 ACKNOWLEDGE_ALERT		1	     0			  0
 CORRECT_CROSSMATCH		1	     1			  1
 FAIL_DONATION			1	     1			  2
+GIVE_BLOOD			1	     5			  2
+MARK_NO_MATCH			1	     1			  1
 MOVE_BAG			1	     1			  0
 
-13 rows selected.
+16 rows selected.
 
 
 ===== Q9  The full life of bag DN1003-PLATELETS
 
 WHEN			   CHANGE			ACTION		       ROLE	   WHO		    REASON
 -------------------------- ---------------------------- ---------------------- ----------- ---------------- ------------------------------------------------------------
-2026-12-09 12:36:53.133 AM new -> IN_TESTING		COLLECT_BLOOD	       LAB_OFFICER Tariq Mahmud
-2026-12-09 12:36:53.138 AM IN_TESTING -> IN_STOCK	BAGS_TO_STOCK	       automatic   Tariq Mahmud     Donation DN1003 passed screening
-2026-12-09 12:36:53.244 AM IN_STOCK -> RESERVED 	BAG_RESERVED	       automatic   Dr. Nadia Islam  Kept for Shirin Akter (H-1004, request 3)
-2026-12-09 12:36:53.245 AM RESERVED -> ISSUED		ISSUE_BLOOD	       LAB_OFFICER Dr. Nadia Islam
-2026-12-09 12:36:53.264 AM ISSUED -> RECALLED		DONATION_FAILED        automatic   Dr. Nadia Islam  Donation DN1003 failed after it had passed
+2026-12-10 07:28:15.204 AM new -> IN_TESTING		COLLECT_BLOOD	       LAB_OFFICER Tariq Mahmud
+2026-12-10 07:28:15.206 AM IN_TESTING -> IN_STOCK	BAGS_TO_STOCK	       automatic   Tariq Mahmud     Donation DN1003 passed screening
+2026-12-10 07:28:15.326 AM IN_STOCK -> RESERVED 	BAG_RESERVED	       automatic   Dr. Nadia Islam  Kept for Shirin Akter (H-1004, request 3)
+2026-12-10 07:28:15.327 AM RESERVED -> ISSUED		ISSUE_BLOOD	       LAB_OFFICER Dr. Nadia Islam
+2026-12-10 07:28:15.343 AM ISSUED -> RECALLED		DONATION_FAILED        automatic   Dr. Nadia Islam  Donation DN1003 failed after it had passed
 
 5 rows selected.
 
@@ -113,7 +116,7 @@ WHEN			   CHANGE			ACTION		       ROLE	   WHO		    REASON
 
 WHEN			   DONATION  TEST	 CHANGE 		      WHO	       REASON							    NOW
 -------------------------- --------- ----------- ---------------------------- ---------------- ------------------------------------------------------------ -----------
-2026-12-09 12:36:53 AM	   DN1004    MALARIA	 NEGATIVE -> POSITIVE	      Tariq Mahmud     Re-test of the kept sample found malaria 		    FAILED
+2026-12-10 07:28:15 AM	   DN1004    MALARIA	 NEGATIVE -> POSITIVE	      Tariq Mahmud     Re-test of the kept sample found malaria 		    FAILED
 
 1 row selected.
 
@@ -149,7 +152,7 @@ DN1006-RBC	  IN_STOCK	   RESERVED    changed
 
 CHECK					 RESULT
 ---------------------------------------- ------------
-audit rows				 213
+audit rows				 918
 first broken row (0 = none)		 0
 append-only lock triggers		 6
 
@@ -160,13 +163,13 @@ append-only lock triggers		 6
 
 WHEN			   DECISION   OUTCOME	   REV WHO		WHAT IT WAS DECIDED ON (frozen then)			       REASON
 -------------------------- ---------- ------------ --- ---------------- -------------------------------------------------------------- ------------------------------------------------------------
-09 Dec 12:36 AM 	   SCREENING  PASSED	     1 Tariq Mahmud	tests HIV NEGATIVE, HBV NEGATIVE, HCV NEGATIVE, Syph NEGATIVE, All tests negative on DN1011
+10 Dec 07:28 AM 	   SCREENING  PASSED	     1 Tariq Mahmud	tests HIV NEGATIVE, HBV NEGATIVE, HCV NEGATIVE, Syph NEGATIVE, All tests negative on DN1011
 									Mal NEGATIVE; group A+; Hb 13.8
 
-09 Dec 12:36 AM 	   CROSSMATCH COMPATIBLE     1 Tariq Mahmud	bag A+ IN_STOCK (use by 20 Jan 2027 12:36 AM) for Fatema
+10 Dec 07:28 AM 	   CROSSMATCH COMPATIBLE     1 Tariq Mahmud	bag A+ IN_STOCK (use by 21 Jan 2027 07:28 AM) for Fatema
 									Khatun A+; donation PASSED
 
-09 Dec 12:36 AM 	   CROSSMATCH INCOMPATIBLE   2 Dr. Nadia Islam	bag A+ RESERVED (use by 20 Jan 2027 12:36 AM) for Fatema       Repeat crossmatch showed agglutination: antibody found in
+10 Dec 07:28 AM 	   CROSSMATCH INCOMPATIBLE   2 Dr. Nadia Islam	bag A+ RESERVED (use by 21 Jan 2027 07:28 AM) for Fatema       Repeat crossmatch showed agglutination: antibody found in
 									Khatun A+; donation PASSED; REPLACES COMPATIBLE 	       the patient's sample
 
 

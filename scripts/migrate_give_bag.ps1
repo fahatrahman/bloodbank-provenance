@@ -16,7 +16,7 @@ Get-Content (Join-Path $root '.env') | Where-Object { $_ -match '^\w+=' } | ForE
     $cfg[$k] = $v
 }
 $connect = "bloodbank/$($cfg['BLOODBANK_PASSWORD'])@$($cfg['DB_CONNECT_STRING'])"
-Push-Location (Join-Path $root 'database\migrations')
+Push-Location (Join-Path $root 'database')
 try {
     sqlplus -S -L $connect '@issue_bags_one_at_a_time.sql'
     if ($LASTEXITCODE -ne 0) { throw "migration failed (exit code $LASTEXITCODE)" }
