@@ -2,5 +2,5 @@
 
 Run `python scripts/build_deliverables.py` to produce:
 
-- `BloodBank_Setup.sql` (deliverable 1)
-- `BloodBank_Provenance_Queries.sql` (deliverable 2)
+- `BloodBank_Setup.sql`
+- `BloodBank_Provenance_Queries.sql`

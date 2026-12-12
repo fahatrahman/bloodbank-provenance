@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/trace/BagTimelinePage.tsx
 // One bag, explained: what it is, where it is now, how far it got, what
 // the signed-in role may do with it, and its history written as sentences.

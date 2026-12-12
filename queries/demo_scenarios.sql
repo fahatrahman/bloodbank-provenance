@@ -1,7 +1,7 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : queries/demo_scenarios.sql
-   Purpose : Live demonstrations for the viva. Each scenario DOES real work
+   Purpose : Live demonstrations. Each scenario DOES real work
              through PKG_BANK, shows what the triggers recorded, then ROLLS
              BACK - so the database is unchanged and every scenario can be
              shown again, in any order.

@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/Navbar.tsx
 // Side menu: each role sees only its own sections (the API and the database
 // enforce the same split, this only keeps the screen tidy). The number next

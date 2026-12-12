@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/schema/02b_provenance_detail.sql
    Purpose : Specific provenance tables. AUDIT_LOG already stores every
              change as JSON; these tables store the most important

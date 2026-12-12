@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/admin/AdminDashboard.tsx
 // Admin overview and the decisions only the admin may take: a quarantined
 // or recalled bag is either discarded or released back into stock.

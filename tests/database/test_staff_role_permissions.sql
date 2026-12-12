@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : tests/database/test_staff_role_permissions.sql
    Purpose : Proves that ORACLE (not only the web app) keeps each kind of
              staff to its own actions. Run once per account, connected

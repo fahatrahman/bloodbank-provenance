@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/02_provenance_history_tables.sql
    Purpose : The 6 provenance tables.
                CHANGE_CONTEXT    - WHO did WHAT and WHY (one row per action;

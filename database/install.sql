@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/install.sql
    Purpose : MASTER SCRIPT. Running this one file builds the whole
              database: tables, reference data, provenance engine, triggers,

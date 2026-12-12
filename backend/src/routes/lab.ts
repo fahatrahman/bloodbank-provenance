@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // backend/src/routes/lab.ts
 // Lab actions (the admin may use them too): collecting blood, the tests,
 // crossmatching a patient's sample, and looking after the bags.

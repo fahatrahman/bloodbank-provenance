@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : scripts/generate_diagrams.sql
    Purpose : Writes the ER diagram and the three state diagrams as Mermaid
              text, generated from the LIVE database (data dictionary and

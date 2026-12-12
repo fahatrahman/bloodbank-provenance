@@ -7,3 +7,11 @@ __pycache__/
 deliverables/*.sql
 tools/*.exe
 logs/
+
+# Submission copy of the report (has course details) and the submission zip: kept local only
+/BloodBank_Provenance_Report.pdf
+/BloodBank_Provenance_Report.docx
+/BloodBank_Project_*.zip
+# Word sources and builder scripts of the report (the PDFs and figures are committed)
+docs/report/*.docx
+docs/report/*.py

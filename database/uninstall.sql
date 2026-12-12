@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/uninstall.sql
    Purpose : Removes every project object from the BLOODBANK schema so
              install.sql can be run again from a clean state.

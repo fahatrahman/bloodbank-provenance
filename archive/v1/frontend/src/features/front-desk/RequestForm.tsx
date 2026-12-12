@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/front-desk/RequestForm.tsx
 // Transfusion requests: list and create. The rest of a request's life
 // (sample, delivery, transfusion, reactions) is on its own page.

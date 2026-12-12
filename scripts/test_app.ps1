@@ -1,4 +1,4 @@
-# Blood Bank Provenance System - CSE464 Term Project
+# Blood Bank Provenance System
 # scripts/test_app.ps1
 # Runs the API tests (tests/app/*.test.ts, Node's built-in test runner)
 # against the running API on http://localhost:4400 and the real database.

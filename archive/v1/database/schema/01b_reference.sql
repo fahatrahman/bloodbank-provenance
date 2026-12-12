@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/schema/01b_reference.sql
    Purpose : Lookup and rule tables. Rules are stored as DATA, so they can
              be changed (and the change audited) without changing code.

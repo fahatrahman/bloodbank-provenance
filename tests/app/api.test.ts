@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // tests/app/api.test.ts
 // The API end to end against the real database:
 //   - input checks (400 before the database is asked)

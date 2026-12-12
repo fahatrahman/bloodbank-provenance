@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/Act.tsx
 // One button = one PKG_BANK procedure. With `ask`, it first opens a dialog
 // for the reason, which is stored with the change and shown in the history.

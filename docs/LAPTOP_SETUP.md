@@ -39,7 +39,7 @@ Install **Node.js 24 LTS** from <https://nodejs.org>, with the default options.
 
 ### 3. Copy the project
 
-On this PC, zip the `D:\CSE464\project` folder **without** the `node_modules` folders
+On this PC, zip the `D:\bloodbank\project` folder **without** the `node_modules` folders
 (the start script reinstalls them). Make sure these come with it:
 
 | File | Why |
@@ -48,7 +48,7 @@ On this PC, zip the `D:\CSE464\project` folder **without** the `node_modules` fo
 | `backend\.env` | the API's settings (sign-in secret) |
 | `tools\cloudflared.exe` | makes the public link |
 
-Unzip it on the laptop, for example to `D:\CSE464\project`.
+Unzip it on the laptop, for example to `D:\bloodbank\project`.
 
 ### 4. Create the database accounts (once)
 
@@ -112,8 +112,8 @@ Open the link on your phone. Sign in as `desk1` / `123456`. Press Enter in the w
    like a click on "Send to lab".
 2. **Plug the laptop in.** Make sure it won't sleep during the demo:
    *Settings → System → Power → Screen and sleep → "Never" when plugged in*.
-3. **Connect to the internet.** Use university Wi-Fi, or your phone's hotspot if the
-   link doesn't come up on campus Wi-Fi.
+3. **Connect to the internet.** Use Wi-Fi, or your phone's hotspot if the
+   link doesn't come up on that Wi-Fi.
 4. **Double-click `START-DEMO.cmd`.** Wait for the green "Database OK" line and the
    yellow link. The link is copied to the clipboard and opens in the browser.
 5. **Share the link.** For phones, use Chrome's *Share → QR code* on that page.
@@ -121,7 +121,7 @@ Open the link on your phone. Sign in as `desk1` / `123456`. Press Enter in the w
    `localhost:1521/FREEPDB1`:
    - triggers: *Triggers* in the tree, or `SELECT trigger_name, status FROM user_triggers;`
    - the audit trail and decisions: `@queries/provenance_queries.sql`
-   - the viva scenarios: `@queries/demo_scenarios.sql` (each rolls back)
+   - the demo scenarios: `@queries/demo_scenarios.sql` (each rolls back)
 7. **Afterwards**, press Enter in the start window (or close it). The link stops
    working at once.
 
@@ -142,8 +142,8 @@ laptop keeps its own copies.
 ### Once: replace the zipped copy with a Git copy
 
 1. Install Git for Windows from <https://git-scm.com/download/win> (default options).
-2. Rename the zipped folder, for example `D:\CSE464\project` to `D:\CSE464\project-zip`.
-3. In PowerShell, inside `D:\CSE464`, download the project
+2. Rename the zipped folder, for example `D:\bloodbank\project` to `D:\bloodbank\project-zip`.
+3. In PowerShell, inside `D:\bloodbank`, download the project
    (use your repository's address):
 
    ```powershell
@@ -153,7 +153,7 @@ laptop keeps its own copies.
    The first time, a GitHub sign-in window opens. Sign in there.
 4. From `project-zip`, copy these into the new `project` folder, to the same places:
    `.env`, `backend\.env` and `tools\cloudflared.exe`.
-5. Inside `D:\CSE464\project`, run `npm install`, then `npm run build`. The database
+5. Inside `D:\bloodbank\project`, run `npm install`, then `npm run build`. The database
    is already built, so you don't need to rebuild it.
 6. When START-DEMO works from the new folder, you can delete `project-zip`.
 

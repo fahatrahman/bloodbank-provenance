@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/Timeline.tsx
 // A bag's life, oldest first. Each status change can be asked "why?": the
 // answer is the chain of change contexts from this change up to the human

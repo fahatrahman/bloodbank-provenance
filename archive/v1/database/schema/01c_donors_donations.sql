@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/schema/01c_donors_donations.sql
    Purpose : Donors, the blood they give, and the lab tests on it.
    Run as  : BLOODBANK (called by database/install.sql)

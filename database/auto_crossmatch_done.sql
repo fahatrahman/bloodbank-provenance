@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/auto_crossmatch_done.sql
    Purpose : A request now becomes CROSSMATCH_DONE by itself when the last
              bag it needs passes the crossmatch (before, it stayed at

@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // backend/src/db/callProcedure.ts
 // Calls one PL/SQL procedure and commits. The procedures themselves call
 // pkg_provenance.set_context(staff, action, reason), so every change made

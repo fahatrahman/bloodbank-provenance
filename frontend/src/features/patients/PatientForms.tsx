@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/patients/PatientForms.tsx
 // Register a patient, change their details (with a reason), ask for blood
 // (stock check, the bill, Mark as paid, receipt).

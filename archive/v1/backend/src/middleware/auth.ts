@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // backend/src/middleware/auth.ts
 // The session is a signed JWT in an httpOnly cookie (not readable by page
 // scripts). Every request after sign-in carries the staff member's id and role.

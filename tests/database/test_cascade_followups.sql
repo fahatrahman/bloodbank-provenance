@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : tests/database/test_cascade_followups.sql
    Purpose : Fires every automatic follow-up (cascade) on the sample data
              and checks the result AND the provenance it leaves (each

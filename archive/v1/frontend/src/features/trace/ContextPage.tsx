@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/trace/ContextPage.tsx
 // One action and everything it set off: the change context and its children
 // (CONNECT BY on parent_context_id), with how many rows each step changed.

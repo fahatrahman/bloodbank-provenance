@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/lib/api.ts
 // API client (fetch with the session cookie) and TanStack Query hooks.
 // The database's own error messages (ORA-20xxx) come back as { error } and

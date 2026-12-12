@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/auth/LoginPage.tsx
 // Sign-in. Every attempt, failed or not, is written to LOGIN_AUDIT.
 import { useState } from 'react';
@@ -36,7 +36,7 @@ export function LoginPage() {
             A positive test or a fridge failure found later is traced to every affected bag and patient automatically.
           </p>
         </div>
-        <p className="text-xs text-slate-500">CSE464 term project · Oracle Database 23ai</p>
+        <span aria-hidden="true" />
       </div>
       <div className="flex items-center justify-center p-8">
         <form className="w-full max-w-sm space-y-5" onSubmit={async (e) => {

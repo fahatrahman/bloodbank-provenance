@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/admin/LoginsPage.tsx
 // Every sign-in, sign-out and failed attempt (LOGIN_AUDIT, append-only).
 import { fmt, useApi } from '../../lib/api';

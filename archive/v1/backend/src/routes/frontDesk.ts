@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // backend/src/routes/frontDesk.ts
 // Front desk actions: register donors, donations and patients, create and
 // follow transfusion requests, confirm delivery and transfusion, report

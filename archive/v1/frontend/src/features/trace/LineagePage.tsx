@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/trace/LineagePage.tsx
 // Where a bag came from and what was made from it, as a graph:
 // donor -> donation -> bags, with SPLIT and POOLED steps between bags

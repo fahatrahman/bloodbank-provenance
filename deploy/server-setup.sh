@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Blood Bank Provenance System - CSE464 Term Project
+# Blood Bank Provenance System
 # deploy/server-setup.sh
 # Runs ON the Azure server (Ubuntu 24.04), started by scripts/deploy-azure.ps1
 # from the main PC. Safe to run again: every step checks what is already done.

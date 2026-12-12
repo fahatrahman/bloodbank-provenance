@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/StockBar.tsx
 // Stock at the top of every page: one tile per blood group.
 //   big number = usable bags; three bars = red cells / plasma / platelets

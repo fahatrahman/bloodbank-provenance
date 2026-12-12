@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // tests/app/client.ts
 // A tiny HTTP client for the API tests: signs in as a demo staff member
 // (local test accounts from the sample data) and keeps the session cookie.

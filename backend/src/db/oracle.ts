@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // backend/src/db/oracle.ts
 // Connection pools (node-oracledb thin mode: no Oracle client needed).
 //

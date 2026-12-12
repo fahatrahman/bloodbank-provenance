@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/admin/StaffPage.tsx
 // Staff accounts: create, reset a password, disable or re-enable.
 // Passwords are hashed (bcrypt) by the API; the database only stores the hash.

@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // backend/src/routes/common.ts
 // Things every signed-in role needs: lookup lists, alerts, dashboard numbers.
 import { Router } from 'express';

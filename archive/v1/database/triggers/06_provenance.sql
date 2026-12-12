@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/triggers/06_provenance.sql
    Purpose : 6 specific provenance triggers. AUDIT_LOG already has every
              change as JSON; these triggers copy the most important ones

@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/trace/TimeTravelPage.tsx
 // Time travel, rebuilt from the audit trail (not Flashback):
 //   - the whole stock as it stood at a past moment, next to today

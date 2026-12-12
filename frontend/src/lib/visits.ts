@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/lib/visits.ts
 // Turns a patient's requests and history into what the screens show:
 //   visits : requests made together form one visit (a new visit starts when

@@ -1,6 +1,6 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
-   File    : queries/provenance_queries.sql          (DELIVERABLE 2)
+   Blood Bank Provenance System
+   File    : queries/provenance_queries.sql          
    Purpose : Provenance queries: WHY a value is there, WHERE it came from,
              and HOW it changed. Each query is followed by its sample
              output (from the sample data in seed/13_sample_data.sql).

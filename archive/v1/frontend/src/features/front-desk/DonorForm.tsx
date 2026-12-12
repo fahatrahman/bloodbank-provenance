@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/front-desk/DonorForm.tsx
 // Donors: register a new donor, find one, and start a donation for an
 // eligible donor (the lab then collects it). Editing a donor is the admin's job.

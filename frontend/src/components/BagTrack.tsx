@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/BagTrack.tsx
 // One bag's progress: Requested -> Sample -> Crossmatch -> Issued.
 // Under every step: who did it and when (and the donor for the crossmatch).

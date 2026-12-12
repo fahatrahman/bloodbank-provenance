@@ -1,4 +1,4 @@
-# Blood Bank Provenance System - CSE464 Term Project
+# Blood Bank Provenance System
 # scripts/check_in_donors.ps1
 # Demo morning: the front desk (desk1) checks in donors who may give blood
 # today, so the lab has people under "Donors to collect". It goes through

@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/main.tsx
 // Entry point: React root, TanStack Query, the signed-in user, the router.
 import { StrictMode } from 'react';

@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/trace/PeoplePage.tsx
 // Look-back: a donor turns out to be infected - every bag ever made from
 // their blood, through splits and pools, and where each one is now.

@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/lab/CollectionsPage.tsx
 // Collections: the lab takes the blood from a donor the front desk has
 // registered, then separates it into bags. The new bags wait in

@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/packages/09_pkg_blood_ops.sql
    Purpose : PKG_BLOOD_OPS - the business procedures. The web app (and the
              sample data script) change data ONLY through these, so every

@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/ReasonDialog.tsx
 // Every decision that the rules mark "reason required" goes through here:
 // the reason is stored with the change (CHANGE_CONTEXT) and shown in the trail.

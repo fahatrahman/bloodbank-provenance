@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/lib/types.ts
 // Shapes of the API's answers (column names come back in lower case).
 export type Role = 'FRONT_DESK' | 'LAB_OFFICER' | 'ADMIN';

@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // backend/src/middleware/errorHandler.ts
 // Business-rule errors raised by the database (ORA-20xxx) are shown to the
 // user as they are; they are written for people ("Only the front desk ...").

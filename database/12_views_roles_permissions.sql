@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/12_views_roles_permissions.sql
    Purpose : Views the screens read, and role-based security. Nobody
              except the schema owner may INSERT, UPDATE or DELETE a table:

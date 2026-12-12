@@ -1,4 +1,4 @@
-# Blood Bank Provenance System - CSE464 Term Project
+# Blood Bank Provenance System
 # scripts/migrate_give_bag.ps1
 # Lets each bag of a request be issued on its own (PKG_BANK.GIVE_BAG),
 # on an already installed database WITHOUT losing its data. A fresh install

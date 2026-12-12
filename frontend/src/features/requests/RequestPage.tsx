@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/requests/RequestPage.tsx
 // One blood request on one page:
 //   front desk : requests (and may cancel)

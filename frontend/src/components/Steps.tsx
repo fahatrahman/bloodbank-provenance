@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/Steps.tsx
 // The history of one donation / bag / request: each state, when, who, why.
 // Automatic steps (done by the database after someone's action) are marked.

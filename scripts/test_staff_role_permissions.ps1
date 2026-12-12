@@ -1,4 +1,4 @@
-# Blood Bank Provenance System - CSE464 Term Project
+# Blood Bank Provenance System
 # scripts/test_staff_role_permissions.ps1
 # Runs tests/database/test_staff_role_permissions.sql as each database account,
 # through BB_APP (proxy): bb_app[bb_desk], bb_app[bb_lab], bb_app[bb_admin],

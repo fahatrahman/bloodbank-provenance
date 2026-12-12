@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : tests/database/test_billing.sql
    Purpose : Billing rules, checked inside one transaction that is rolled
              back at the end (the data is left as it was):

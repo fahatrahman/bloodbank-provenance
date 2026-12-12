@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/patients/PatientsPage.tsx
 // Every patient. Click one to see their requests and the blood they received.
 import { UserRound } from 'lucide-react';

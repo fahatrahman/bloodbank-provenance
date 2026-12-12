@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/routes/router.tsx
 // Every page and who may open it. The admin may open everything.
 import { lazy } from 'react';

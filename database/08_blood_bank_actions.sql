@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/08_blood_bank_actions.sql
    Purpose : PKG_BANK - every action a person can take, one procedure each.
              Each procedure

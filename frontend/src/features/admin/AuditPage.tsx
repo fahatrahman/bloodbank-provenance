@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/admin/AuditPage.tsx
 // The audit trail, one list per kind of change. Every row folds open.
 //   Actions        who did what, why - and everything it set off automatically

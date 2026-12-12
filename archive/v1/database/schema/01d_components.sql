@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/schema/01d_components.sql
    Purpose : Blood bags (components) and their lineage.
    Run as  : BLOODBANK (called by database/install.sql)

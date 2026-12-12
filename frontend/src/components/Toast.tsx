@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/Toast.tsx
 // Short messages after an action: "saved", or the database's reason for refusing.
 import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';

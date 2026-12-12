@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/jobs/11_jobs.sql
    Purpose : Scheduled jobs.
    Run as  : BLOODBANK (called by database/install.sql)

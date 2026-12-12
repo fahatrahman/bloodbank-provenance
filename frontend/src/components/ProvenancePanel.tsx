@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/ProvenancePanel.tsx
 // Provenance in one place, for one record (a request or a bag):
 //   picker : which decision to look at (each crossmatch revision, screening, bag given)

@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/packages/09b_pkg_admin.sql
    Purpose : PKG_ADMIN - the ONLY way to correct or delete a record.
              Rule: front desk and lab officers change data only through

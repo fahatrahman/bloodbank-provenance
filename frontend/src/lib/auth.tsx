@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/lib/auth.tsx
 // Who is signed in. The session itself is an httpOnly cookie set by the API;
 // the page only asks /auth/me who it belongs to.

@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // backend/src/routes/history.ts
 // The simple history tables shown on the patient, request and donor pages:
 // one row per decision - Time | Decision | Donor / Patient | By. Built from

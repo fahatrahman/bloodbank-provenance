@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/ChangeList.tsx
 // One audit table, shown as a plain list of changes: one line per change
 // (what, before -> after, by whom). Clicking a line folds open the details:

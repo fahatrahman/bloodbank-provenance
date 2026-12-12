@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // backend/src/config.ts
 // Settings from backend/.env (never committed). If DB_PASSWORD is empty, the
 // BB_APP password is taken from the project's root .env (BB_APP_PASSWORD),

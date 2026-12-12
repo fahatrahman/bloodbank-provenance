@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/StatusBadge.tsx
 // Coloured pill for a state, so the same state always looks the same.
 // Hovering shows what the state means.

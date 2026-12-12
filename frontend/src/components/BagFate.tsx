@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/BagFate.tsx
 // One line per bag: what it is, and where it ended up. Click opens the bag.
 import { Link } from 'react-router';

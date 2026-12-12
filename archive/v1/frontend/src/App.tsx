@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/App.tsx
 // Layout for signed-in pages: side menu + the routed page.
 import { Outlet } from 'react-router';

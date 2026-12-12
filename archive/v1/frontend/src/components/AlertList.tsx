@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/AlertList.tsx
 // Alerts raised by the cascades (recalls, look-backs, fridge failures...).
 // Only the role an alert was sent to may acknowledge it, and must say what

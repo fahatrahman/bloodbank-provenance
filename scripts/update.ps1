@@ -1,4 +1,4 @@
-# Blood Bank Provenance System - CSE464 Term Project
+# Blood Bank Provenance System
 # scripts/update.ps1
 # On the demo laptop: brings in the latest changes from GitHub and rebuilds.
 #   1. git pull                      (only the changed files come down)

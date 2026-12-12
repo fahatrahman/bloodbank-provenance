@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // backend/src/db/oracle.ts
 // One connection pool (node-oracledb thin mode: no Oracle client needed).
 // Every session gets CURRENT_SCHEMA = BLOODBANK, so SQL can name tables and

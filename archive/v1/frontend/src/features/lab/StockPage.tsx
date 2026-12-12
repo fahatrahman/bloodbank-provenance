@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/lab/StockPage.tsx
 // Blood stock: the bags, and the fridges they are kept in.
 import { useSearchParams } from 'react-router';

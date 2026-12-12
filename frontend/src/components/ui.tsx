@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/ui.tsx
 // Small building blocks shared by every page.
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';

@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/alerts/AlertsPage.tsx
 // Problems the database found by itself, for one role. Only that role (or
 // the admin) can acknowledge one, with a note saying what was done.

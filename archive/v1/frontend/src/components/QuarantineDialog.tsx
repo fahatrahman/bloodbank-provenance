@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/QuarantineDialog.tsx
 // The lab takes a bag out of use (or recalls it from a ward). If the
 // problem is with the donor's blood (test related), every other bag from

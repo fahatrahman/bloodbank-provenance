@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/admin/StaffPage.tsx
 // Staff accounts: create, set a password, enable / disable (with a reason).
 import { Users } from 'lucide-react';

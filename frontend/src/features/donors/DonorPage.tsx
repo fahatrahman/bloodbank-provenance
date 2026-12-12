@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/donors/DonorPage.tsx
 // A donor's whole journey, compact:
 //   header (who, can they donate today, the numbers, Collect blood)

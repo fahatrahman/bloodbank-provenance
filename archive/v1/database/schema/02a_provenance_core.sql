@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/schema/02a_provenance_core.sql
    Purpose : The provenance backbone.
    Run as  : BLOODBANK (called by database/install.sql)

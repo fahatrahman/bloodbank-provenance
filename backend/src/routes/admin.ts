@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // backend/src/routes/admin.ts
 // Admin only: decisions on quarantined / recalled bags, staff accounts,
 // and the audit trail - one list per kind of change:

@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // backend/src/routes/trace.ts
 // Provenance views for the lab and the admin: a bag's whole life, why each
 // state change happened (the cause chain), the lineage graph, look-back,

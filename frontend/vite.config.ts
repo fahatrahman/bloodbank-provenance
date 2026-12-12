@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/vite.config.ts
 // The dev server sends /api to the local API, so the session cookie stays
 // on one origin (no cross-site cookies needed).

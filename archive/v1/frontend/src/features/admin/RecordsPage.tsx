@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/admin/RecordsPage.tsx
 // Admin corrections: change one field of a record, delete a record, or force
 // a state the rules do not allow. Each needs a reason, and each keeps the

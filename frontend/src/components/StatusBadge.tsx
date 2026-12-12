@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/StatusBadge.tsx
 // Soft pill with a dot (Watermelon UI badge style) for a state, so the same
 // state always looks the same.

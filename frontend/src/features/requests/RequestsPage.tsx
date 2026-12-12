@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/requests/RequestsPage.tsx
 // Patient blood requests. The menu calls them "Patient's requests", the
 // lab "Patient samples" (the lab works on the sample the desk sends).

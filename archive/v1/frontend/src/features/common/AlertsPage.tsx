@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/common/AlertsPage.tsx
 // Alerts for the signed-in role. The admin sees every alert but, like
 // everyone, can only acknowledge the ones sent to the admin.

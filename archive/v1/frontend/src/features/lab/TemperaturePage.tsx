@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/lab/TemperaturePage.tsx
 // Fridges and freezers. A reading outside the safe range quarantines every
 // bag that was inside at that moment (worked out from the custody log, so a

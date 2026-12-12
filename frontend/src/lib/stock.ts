@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/lib/stock.ts
 // Blood in stock per group and kind, and which groups a patient can receive
 // (the same ABO / Rh rules as PKG_BANK.COMPATIBLE in the database).

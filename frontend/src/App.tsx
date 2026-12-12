@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/App.tsx
 // Layout for signed-in pages: side menu, stock (one slim row on a record's
 // own page), then the routed page, which

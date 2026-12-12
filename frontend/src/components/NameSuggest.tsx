@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/NameSuggest.tsx
 // Full-name box that suggests people already on record while the front desk
 // types, with age, blood group and ID so the right person can be picked.

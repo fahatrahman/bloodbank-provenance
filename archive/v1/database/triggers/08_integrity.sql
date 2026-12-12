@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/triggers/08_integrity.sql
    Purpose : Rule and protection triggers.
    Run as  : BLOODBANK (called by database/install.sql)

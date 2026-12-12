@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/triggers/07_cascade.sql
    Purpose : Cascades - one change that automatically causes other changes.
              Every cascade opens a CHILD change context (role SYSTEM) whose

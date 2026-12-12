@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/00_create_database_accounts.sql
    Purpose : One-time setup. Creates the database accounts the project uses.
    Run as  : SYSDBA or SYSTEM (run ONCE, before install.sql)

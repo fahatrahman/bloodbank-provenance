@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/lab/InventoryPage.tsx
 // Bags in stock. The lab can move a bag, pool platelets, split a bag, and
 // take back its own clearance: quarantine a bag (or recall an issued one).

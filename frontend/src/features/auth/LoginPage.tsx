@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/auth/LoginPage.tsx
 // Sign-in. Every attempt, failed or not, is recorded (CHANGE_CONTEXT: SIGN_IN / SIGN_IN_FAILED).
 // Left: a drawn blood bag and the Donor -> Lab -> Patient path (a glow runs along it).
@@ -119,7 +119,7 @@ export function LoginPage() {
             </p>
           </div>
         </div>
-        <p className="relative text-xs text-slate-500">CSE464 term project · Oracle Database 23ai</p>
+        <span aria-hidden="true" />
       </div>
 
       <div className="relative flex items-center justify-center overflow-hidden bg-gradient-to-br from-rose-50 via-white to-red-100/70 p-6 sm:p-10">

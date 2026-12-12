@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/schema/01e_patients_transfusion.sql
    Purpose : Patients and the transfusion workflow, from the doctor's
              request to the bag being given (and any reaction).

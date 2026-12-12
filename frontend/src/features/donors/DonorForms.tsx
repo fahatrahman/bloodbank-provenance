@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/donors/DonorForms.tsx
 // Register a donor, change a donor's details (with a reason), collect blood.
 import { useState } from 'react';

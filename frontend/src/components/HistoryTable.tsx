@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/HistoryTable.tsx
 // The history the database keeps, one line per decision:
 //   Time | Decision | Donor (or Patient) | By

@@ -1,4 +1,4 @@
-# Blood Bank Provenance System - CSE464 Term Project
+# Blood Bank Provenance System
 # scripts/reset_db.ps1
 # Drops every project object and rebuilds the database from scratch:
 #   database/uninstall.sql  then  database/install.sql

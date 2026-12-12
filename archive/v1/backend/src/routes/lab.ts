@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // backend/src/routes/lab.ts
 // Lab officer actions: collection, separation, tests, storage, pooling and
 // splitting, crossmatch approve/reject, issue, emergency release, taking a

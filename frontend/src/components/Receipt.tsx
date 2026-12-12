@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/Receipt.tsx
 // The receipt the front desk hands over when blood is requested. The blood
 // is free: the patient pays per bag for the 6 screening tests and for

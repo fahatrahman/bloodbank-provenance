@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/seed/03_reference_data.sql
    Purpose : Reference data the system needs before it can run:
              test types, component types, blood compatibility rules and

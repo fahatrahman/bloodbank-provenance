@@ -1,4 +1,4 @@
-# Blood Bank Provenance System - CSE464 Term Project
+# Blood Bank Provenance System
 # scripts/start-demo.ps1
 # Demo day: runs the whole system on THIS computer and gives a public https
 # link that works on any phone or PC, through a Cloudflare quick tunnel
@@ -91,7 +91,7 @@ try {
         $m = Select-String -Path $tunnelLog -Pattern 'https://[a-z0-9-]+\.trycloudflare\.com' -ErrorAction SilentlyContinue | Select-Object -First 1
         if ($m) { $link = $m.Matches[0].Value }
     }
-    if (-not $link) { Fail 'No public link. Check the internet connection (on a university network, try a phone hotspot). Details: logs\tunnel.log' }
+    if (-not $link) { Fail 'No public link. Check the internet connection (on a restricted network, try a phone hotspot). Details: logs\tunnel.log' }
 
     # the link exists at once, but it takes a few seconds before it answers
     $ready = $false

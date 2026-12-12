@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // backend/src/middleware/requireRole.ts
 // First line of defence: a route is only reachable for the listed roles.
 // (The database checks the role again inside every procedure.)

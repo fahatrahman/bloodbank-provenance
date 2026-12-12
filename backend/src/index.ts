@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // backend/src/index.ts
 // Server entry point: Express app, JSON, CORS (frontend URL only), cookies,
 // the routes for each role, and the error handler. When the website has been

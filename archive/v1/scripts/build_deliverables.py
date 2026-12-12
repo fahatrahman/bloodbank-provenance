@@ -2,7 +2,7 @@
 
 Usage (from the project folder):  python scripts/build_deliverables.py
 
-The faculty asks for ONE commented setup script. We develop in small files
+Some setups want ONE commented setup script. We develop in small files
 (database/...) and this joins them, in exactly the order install.sql runs
 them, into:
 
@@ -24,7 +24,7 @@ install = (DB / "install.sql").read_text(encoding="utf-8")
 parts = re.findall(r"^@@(\S+)", install, flags=re.M)
 
 header = f"""/* ======================================================================
-   Blood Bank Provenance System - CSE464 Advanced Database Systems
+   Blood Bank Provenance System
    BloodBank_Setup.sql  (generated {date.today().isoformat()} by scripts/build_deliverables.py)
 
    Running this ONE script makes the database ready: it creates all tables,

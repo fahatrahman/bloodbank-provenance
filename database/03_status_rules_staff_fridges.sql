@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/03_status_rules_staff_fridges.sql
    Purpose : Data the system needs before anyone can use it:
                - STATUS_RULES (the state machine)

@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/admin/DecisionsPage.tsx
 // Bags only the admin can decide about: quarantined or recalled.
 // Shown as the "Bags to decide" tab of the Alerts page.

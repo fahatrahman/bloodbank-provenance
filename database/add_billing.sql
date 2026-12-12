@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/add_billing.sql
    Purpose : Adds billing to a database that is already installed, keeping
              its data (a fresh install.sql already contains all of this):

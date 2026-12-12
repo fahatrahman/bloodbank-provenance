@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/tests/TestsPage.tsx
 // Donor's blood (lab, donor side): Donors to collect (ready donors) -> To test: enter the 6 results; the database passes or fails the
 // donation by itself. Passed: bags go to stock (bag number + fridge).

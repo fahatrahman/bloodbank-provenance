@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/05_audit_log_triggers.sql
    Purpose : Generates the 10 audit triggers TRG_AUD_<table> (one per
              business table) from the data dictionary. Each stores the whole

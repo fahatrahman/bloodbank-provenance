@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/donors/DonorsPage.tsx
 // Every donor, split into tabs by where they stand. Click one to see their whole journey.
 import { HeartHandshake } from 'lucide-react';

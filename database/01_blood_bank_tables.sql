@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/01_blood_bank_tables.sql
    Purpose : The 12 tables of the blood bank itself.
                people  : STAFF, DONORS, PATIENTS

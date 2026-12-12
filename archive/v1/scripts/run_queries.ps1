@@ -1,4 +1,4 @@
-# Blood Bank Provenance System - CSE464 Term Project
+# Blood Bank Provenance System
 # scripts/run_queries.ps1
 # Runs queries/provenance_queries.sql against the local database, saves the
 # output to queries/provenance_queries_output.txt and pastes each query's

@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/seed/13_sample_data.sql
    Purpose : Demo data. Master data (facilities, staff, fridges) is inserted
              under a SYSTEM context; everything else goes THROUGH the

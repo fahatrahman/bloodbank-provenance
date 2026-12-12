@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/security/12_roles_grants.sql
    Purpose : Role-based security inside the database. Nobody except the
              schema owner may INSERT, UPDATE or DELETE a table directly.

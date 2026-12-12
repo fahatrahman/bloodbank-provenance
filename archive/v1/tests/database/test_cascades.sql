@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : tests/database/test_cascades.sql
    Purpose : Fires each cascade on test data and checks the provenance it leaves.
    Stage   : 2

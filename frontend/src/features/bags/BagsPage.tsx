@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/bags/BagsPage.tsx
 // Blood bags by where they are, and the fridges they are kept in.
 import { Package } from 'lucide-react';

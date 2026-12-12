@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/schema/01a_staff_facilities.sql
    Purpose : Facilities, staff (the people who make changes) and the
              cold chain (fridges and their temperature readings).

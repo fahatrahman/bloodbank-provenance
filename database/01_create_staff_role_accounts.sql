@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/01_create_staff_role_accounts.sql
    Purpose : One database account per kind of staff, so the DATABASE (not
              only the app) stops a front-desk session from running a lab or

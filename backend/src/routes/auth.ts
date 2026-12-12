@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // backend/src/routes/auth.ts
 // Sign in / out. Passwords are checked against the bcrypt hash in STAFF;
 // every attempt (also failed ones) becomes a CHANGE_CONTEXT row

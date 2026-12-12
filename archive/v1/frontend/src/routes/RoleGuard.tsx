@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/routes/RoleGuard.tsx
 // Sends visitors who are not signed in to the sign-in page, and keeps each
 // role out of the other roles' pages.

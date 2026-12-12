@@ -1,4 +1,4 @@
-# Blood Bank Provenance System - CSE464 Term Project
+# Blood Bank Provenance System
 # scripts/migrate_crossmatch_done.ps1
 # Makes a request CROSSMATCH_DONE by itself when its last needed bag passes,
 # on an already installed database WITHOUT losing its data. A fresh install

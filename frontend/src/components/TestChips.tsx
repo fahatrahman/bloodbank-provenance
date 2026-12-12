@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/TestChips.tsx
 // The six screening results in one compact row.
 import type { Tests } from '../lib/types';

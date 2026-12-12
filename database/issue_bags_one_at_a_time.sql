@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/issue_bags_one_at_a_time.sql
    Purpose : Each bag of a request is issued on its own (PKG_BANK.GIVE_BAG):
              a request is completed only when every bag asked for was given,

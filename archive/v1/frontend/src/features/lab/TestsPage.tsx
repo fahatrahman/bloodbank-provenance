@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/lab/TestsPage.tsx
 // Tests: the lab enters each donation's screening report in one go
 // (5 infection tests + blood group). The database decides what happens:

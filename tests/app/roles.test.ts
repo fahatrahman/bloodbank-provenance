@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // tests/app/roles.test.ts
 // Sign-in and role routing: each role reaches only its own API routes;
 // anonymous requests get 401. (The database refuses other roles' packages

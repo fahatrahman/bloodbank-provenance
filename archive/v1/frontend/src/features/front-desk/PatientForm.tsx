@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/front-desk/PatientForm.tsx
 // Patients: register, find, and open a transfusion request for one.
 import { useState } from 'react';

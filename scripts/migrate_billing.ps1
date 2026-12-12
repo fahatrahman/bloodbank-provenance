@@ -1,4 +1,4 @@
-# Blood Bank Provenance System - CSE464 Term Project
+# Blood Bank Provenance System
 # scripts/migrate_billing.ps1
 # Adds billing (CHARGE_RATES, PAYMENTS, the stock check and refunds) to an
 # already installed database WITHOUT losing its data. A fresh install

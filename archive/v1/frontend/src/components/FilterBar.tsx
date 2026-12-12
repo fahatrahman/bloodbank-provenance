@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/FilterBar.tsx
 // A search box that waits until typing stops before searching.
 import { useEffect, useState } from 'react';

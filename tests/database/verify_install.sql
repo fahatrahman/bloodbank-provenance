@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : tests/database/verify_install.sql
    Purpose : Checks the installation: object counts, invalid objects and
              that provenance was really captured.

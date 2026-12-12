@@ -1,4 +1,4 @@
-# Blood Bank Provenance System - CSE464 Term Project
+# Blood Bank Provenance System
 # scripts/deploy-azure.ps1
 # Sends the project to the Azure server and (re)builds it there:
 #   1. packs the last commit (git archive: exactly what is in Git, no .env,

@@ -1,4 +1,4 @@
-# Viva guide: where everything is and what it does
+# Code guide: where everything is and what it does
 
 Every link opens the file at the exact line (on GitHub the line is highlighted in yellow). Line numbers are from the
 current version (all SQL files in one `database/` folder).

@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // backend/src/types.ts
 export type StaffRole = 'FRONT_DESK' | 'LAB_OFFICER' | 'ADMIN';
 

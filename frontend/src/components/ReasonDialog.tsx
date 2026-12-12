@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/components/ReasonDialog.tsx
 // Every decision that needs a reason goes through here. With `choices` the
 // person picks a ready-made reason from a drop-down ("Other" lets them type

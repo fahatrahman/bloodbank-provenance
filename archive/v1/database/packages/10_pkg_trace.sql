@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/packages/10_pkg_trace.sql
    Purpose : PKG_TRACE - lineage and time-travel questions, packaged so
              the GUI and the provenance queries can use them like tables:

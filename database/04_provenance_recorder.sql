@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/04_provenance_recorder.sql
    Purpose : PKG_PROVENANCE - the provenance engine every trigger and
              procedure uses to record WHO, WHY and WHAT CAUSED each change.

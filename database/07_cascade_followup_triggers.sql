@@ -1,5 +1,5 @@
 /* ======================================================================
-   Blood Bank Provenance System - CSE464 Term Project
+   Blood Bank Provenance System
    File    : database/07_cascade_followup_triggers.sql
    Purpose : The database's own follow-ups (cascades): PKG_CASCADE and the
              5 triggers that call it.

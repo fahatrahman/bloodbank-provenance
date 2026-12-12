@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/lab/CrossmatchPage.tsx
 // Requests the lab must act on: crossmatch, approve, issue, emergencies.
 import { useApi } from '../../lib/api';

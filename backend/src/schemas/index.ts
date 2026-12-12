@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // backend/src/schemas/index.ts
 // Input checks for request bodies (the database checks again).
 import { z } from 'zod';

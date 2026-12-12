@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/lib/words.ts
 // Plain-language wording for the screens: what each state means, and a
 // readable name for each recorded action (CHANGE_CONTEXT.action_name).

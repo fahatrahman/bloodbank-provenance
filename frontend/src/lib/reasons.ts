@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/lib/reasons.ts
 // Ready-made reasons, so staff pick one instead of typing it every time.
 // Blood banks keep such "reason codes" in their software (quarantine and

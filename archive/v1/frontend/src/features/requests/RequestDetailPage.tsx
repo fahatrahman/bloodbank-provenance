@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // frontend/src/features/requests/RequestDetailPage.tsx
 // One transfusion request. Every role sees its history; the buttons depend
 // on the role and on the request's state (the database checks both again).

@@ -1,4 +1,4 @@
-// Blood Bank Provenance System - CSE464 Term Project
+// Blood Bank Provenance System
 // backend/src/routes/common.ts
 // What every signed-in role reads: the lists, the journey of a donor /
 // patient request / bag, alerts and the numbers shown in the menu.
