@@ -15,3 +15,6 @@ logs/
 # Word sources and builder scripts of the report (the PDFs and figures are committed)
 docs/report/*.docx
 docs/report/*.py
+/Provenance_Enabled_RDBMS_Project.docx
+/Group-1.pdf
+/Group-1.zip
